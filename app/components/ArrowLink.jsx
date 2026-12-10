@@ -10,9 +10,11 @@ export function ArrowLink({
     className,
   }) {
     const Icon = icon === "down" ? ArrowDown : ArrowRight;
+    const isPageNav = typeof href === "string" && !href.startsWith("#");
     return (
       <Link
         href={href}
+        scroll={isPageNav ? false : undefined}
         className={cn(
           "group inline-flex items-center gap-2 text-base transition-colors",
           variant === "primary" && "bg-foreground text-background hover:bg-foreground/90 rounded-full h-14 px-8",

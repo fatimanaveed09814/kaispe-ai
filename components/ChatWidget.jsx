@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, CircleUser } from "lucide-react";
+import chatData from "@/lib/chat-data.json";
 import { getReply } from "@/lib/getReply";
 import "./chat-widget.css";
 
@@ -31,7 +32,27 @@ function UserAvatar() {
   );
 }
 
-function MessageBubble({ role, showUserAvatar, children }) {
+function ProfileIcon({ src }) {
+  return (
+    <span className="cw-avatar cw-avatar--profile" aria-hidden="true">
+      <img src={src} alt="" width={26} height={26} />
+    </span>
+  );
+}
+
+function BotBubble({ profileIconSrc, className = "", children }) {
+  if (!profileIconSrc) {
+    return <div className={`cw-msg cw-bot ${className}`.trim()}>{children}</div>;
+  }
+  return (
+    <div className="cw-row cw-row--bot">
+      <ProfileIcon src={profileIconSrc} />
+      <div className={`cw-msg cw-bot ${className}`.trim()}>{children}</div>
+    </div>
+  );
+}
+
+function MessageBubble({ role, showUserAvatar, profileIconSrc, children }) {
   const isUser = role === "user";
 
   if (isUser && showUserAvatar) {
@@ -41,6 +62,10 @@ function MessageBubble({ role, showUserAvatar, children }) {
         <UserAvatar />
       </div>
     );
+  }
+
+  if (!isUser && profileIconSrc) {
+    return <BotBubble profileIconSrc={profileIconSrc}>{children}</BotBubble>;
   }
 
   return <div className={`cw-msg ${isUser ? "cw-user" : "cw-bot"}`}>{children}</div>;
@@ -53,8 +78,12 @@ export default function ChatWidget({
   greeting = DEFAULT_GREETING,
   quickQuestions = DEFAULT_QUICK_QUESTIONS,
   showUserAvatar = false,
+  agentIconSrc: profileIconSrc,
+  maxUserMessages,
+  queryLimitReply = chatData.queryLimitReply,
   className = "",
 }) {
+  const profileIcon = profileIconSrc;
   const embedded = variant === "embedded";
   const [open, setOpen] = useState(embedded);
   const [messages, setMessages] = useState([]);
@@ -80,12 +109,17 @@ export default function ChatWidget({
     const question = (text ?? input).trim();
     if (!question || typing) return;
 
+    const priorUserCount = messages.filter((m) => m.role === "user").length;
+    const atQueryLimit =
+      typeof maxUserMessages === "number" && priorUserCount >= maxUserMessages;
+
     setMessages((prev) => [...prev, { role: "user", text: question }]);
     setInput("");
     setTyping(true);
 
     setTimeout(() => {
-      setMessages((prev) => [...prev, { role: "bot", text: getReply(question) }]);
+      const reply = atQueryLimit ? queryLimitReply : getReply(question);
+      setMessages((prev) => [...prev, { role: "bot", text: reply }]);
       setTyping(false);
     }, TYPING_DELAY_MS);
   }
@@ -122,7 +156,7 @@ export default function ChatWidget({
           </header>
 
           <div ref={messagesRef} className="cw-messages" data-lenis-prevent aria-live="polite">
-            <div className="cw-msg cw-bot">{greeting}</div>
+            <BotBubble profileIconSrc={profileIcon}>{greeting}</BotBubble>
 
             {messages.length === 0 && (
               <div className="cw-chips-wrap">
@@ -138,12 +172,21 @@ export default function ChatWidget({
             )}
 
             {messages.map((m, i) => (
-              <MessageBubble key={i} role={m.role} showUserAvatar={showUserAvatar && embedded}>
+              <MessageBubble
+                key={i}
+                role={m.role}
+                showUserAvatar={showUserAvatar && embedded}
+                profileIconSrc={profileIcon}
+              >
                 {renderText(m.text)}
               </MessageBubble>
             ))}
 
-            {typing && <div className="cw-msg cw-bot cw-typing">Typing…</div>}
+            {typing && (
+              <BotBubble profileIconSrc={profileIcon} className="cw-typing">
+                Typing…
+              </BotBubble>
+            )}
           </div>
 
           <div className="cw-input">

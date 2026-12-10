@@ -157,13 +157,21 @@ function Bubble({ role, children }) {
     );
 }
 
+function resolveSlugFromParam(agentParam, agents) {
+    if (agentParam && agents.some((a) => a.slug === agentParam)) return agentParam;
+    return agents[0].slug;
+}
+
 export function AgentDemo({ agents }) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const agentParam = searchParams.get("agent");
-    const initialSlug =
-        (agentParam && agents.find((a) => a.slug === agentParam)?.slug) || agents[0].slug;
-    const [slug, setSlug] = useState(initialSlug);
+    const [slug, setSlug] = useState(() => resolveSlugFromParam(agentParam, agents));
+
+    useEffect(() => {
+        setSlug(resolveSlugFromParam(agentParam, agents));
+    }, [agentParam, agents]);
+
     const agent = agents.find((a) => a.slug === slug) ?? agents[0];
     const demoVideo = agent.demo?.video;
 
@@ -216,6 +224,8 @@ export function AgentDemo({ agents }) {
                             greeting={agent.demo.greeting}
                             quickQuestions={agent.demo.starters}
                             showUserAvatar
+                            agentIconSrc="/mydeliverymate-chat-icon.svg"
+                            maxUserMessages={3}
                         />
                         <p className="mt-4 flex items-start gap-2.5 text-base text-[#00000080]">
                             <Image
@@ -254,12 +264,18 @@ export function AgentDemo({ agents }) {
     );
 }
 
+function AgentDemoFromUrl() {
+    const searchParams = useSearchParams();
+    const agentKey = searchParams.get("agent") ?? "default";
+    return <AgentDemo key={agentKey} agents={demoAgents} />;
+}
+
 export default function SectionTwo() {
     return (
-        <section className="w-full pt-16 lg:pt-24 pb-24 lg:pb-32">
+        <section id="try-agent-demo" className="w-full pt-16 lg:pt-24 pb-24 lg:pb-32 scroll-mt-32">
             <div className="w-full max-w-[1400px] mx-auto px-6 lg:px-12">
-                <Suspense>
-                    <AgentDemo agents={demoAgents} />
+                <Suspense fallback={null}>
+                    <AgentDemoFromUrl />
                 </Suspense>
             </div>
         </section>

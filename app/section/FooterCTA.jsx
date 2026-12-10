@@ -12,7 +12,7 @@ export default function FooterCTA({
     className,
   }) {
     return (
-      <section className={cn("pt-24 lg:pt-32 pb-24 lg:pb-32", className)}>
+      <section className={cn("pb-24 lg:pb-32", className)}>
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
           <div className="relative overflow-hidden rounded-3xl bg-foreground text-background px-8 py-16 lg:px-20 lg:py-24">
             <div

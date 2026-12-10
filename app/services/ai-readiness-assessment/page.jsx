@@ -19,6 +19,7 @@ export default function AiReadinessAssessment() {
         <SectionTwo />
         <SectionThree />
         <FooterCTA
+        className="pt-16 lg:pt-24"
         whiteTitle="Ready to see "
         greyTitle="where your organization stands."
         description="Every successful AI deployment starts with an honest picture of readiness. Let's find yours."

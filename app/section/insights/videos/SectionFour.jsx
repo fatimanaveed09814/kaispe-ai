@@ -1,6 +1,5 @@
-import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "../../../components/Eyebrow";
-import { ArrowLink } from "../../../components/ArrowLink";
+import InsightsEmailRequest from "@/components/InsightsEmailRequest";
 
 export default function SectionFour() {
     return (
@@ -17,31 +16,7 @@ export default function SectionFour() {
                         </h1>
                     </div>
                     <div className="min-w-0 lg:col-start-2">
-                        <div className="border-t border-b border-foreground/10 pt-8 pb-6 md:grid md:grid-cols-12 md:gap-8 md:items-center">
-                            <div className="min-w-0 md:col-span-11">
-                                <p className="mt-2 text-sm font-mono uppercase tracking-wide text-[#00000075]">Email</p>
-                                <div className="mt-4 flex min-w-0 items-center justify-between gap-4">
-                                    <p className="min-w-0 flex-1 text-xl text-[#B5B5B5] break-all">
-                                        jane.bekham@kaispe.com
-                                    </p>
-                                    <span
-                                        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white md:hidden"
-                                        aria-hidden="true"
-                                    >
-                                        <ArrowRight className="h-4 w-4" />
-                                    </span>
-                                </div>
-                            </div>
-                            <div className="hidden md:flex md:col-span-1 md:justify-end">
-                                <span
-                                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1D1D1D] text-white"
-                                    aria-hidden="true"
-                                >
-                                    <ArrowRight className="h-4 w-4" />
-                                </span>
-                            </div>
-                        </div>
-                        <p className="mt-4 text-sm text-[#616161E5]">Occasional perspectives from KAISPE. No noise, and no sharing your inbox.</p>
+                        <InsightsEmailRequest footerNote="Occasional perspectives from KAISPE. No noise, and no sharing your inbox." />
                     </div>
                 </div>
             </div>

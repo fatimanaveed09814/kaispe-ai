@@ -144,5 +144,7 @@
       "reply": "I can only answer questions about KPoD and our delivery management platform."
     },
   
-    "defaultReply": "I don't have that information. Please contact us at info@kaispe.com or +1 315 791 4472 for more details."
+    "defaultReply": "I don't have that information. Please contact us at info@kaispe.com or +1 315 791 4472 for more details.",
+
+    "queryLimitReply": "You've reached your query limit. To request a demo, email us at info@kaispe.com."
   }

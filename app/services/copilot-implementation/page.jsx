@@ -13,6 +13,7 @@ export default function CopilotImplementation() {
             <SectionTwo />
             <SectionThree />
             <FooterCTA
+                className="pt-16 lg:pt-24"
                 whiteTitle="Make Copilot fit how your "
                 greyTitle="business actually works."
                 description="Tell us which system you run and which process slows your team down."

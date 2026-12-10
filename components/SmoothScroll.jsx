@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   Suspense,
@@ -17,17 +18,48 @@ export function useLenis() {
   return useContext(LenisContext);
 }
 
+function scrollWindowToTop(lenis) {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  if (lenis) {
+    lenis.scrollTo(0, { immediate: true });
+  }
+}
+
 function LenisRouteSync() {
   const pathname = usePathname();
   const lenis = useLenis();
 
   useEffect(() => {
-    if (!lenis) return;
-    lenis.reset();
-    const { hash } = window.location;
-    if (hash) {
-      lenis.scrollTo(hash);
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
     }
+  }, []);
+
+  useLayoutEffect(() => {
+    scrollWindowToTop(lenis);
+
+    const { hash } = window.location;
+    if (!hash) return;
+
+    const scrollToHash = () => {
+      if (lenis) {
+        lenis.scrollTo(hash);
+      } else {
+        document.querySelector(hash)?.scrollIntoView();
+      }
+    };
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(scrollToHash);
+    });
+  }, [pathname, lenis]);
+
+  // After paint / late layout, override browser scroll restoration (e.g. returning to /solutions/try-an-agent).
+  useEffect(() => {
+    if (window.location.hash) return;
+    scrollWindowToTop(lenis);
+    const t = window.setTimeout(() => scrollWindowToTop(lenis), 0);
+    return () => window.clearTimeout(t);
   }, [pathname, lenis]);
 
   return null;
