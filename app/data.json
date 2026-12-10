@@ -1,0 +1,475 @@
+{
+    "header": [
+        {
+            "name": "Approach",
+            "href": "/approach"
+        },
+        {
+            "name": "Solutions",
+            "children": [
+                {
+                    "name": "AI Agents",
+                    "href": "/solutions/ai-agents",
+                    "description": "Task-specific agents built on Microsoft AI"
+                },
+                {
+                    "name": "Try an Agent",
+                    "href": "/solutions/try-an-agent",
+                    "description": "Talk to a live, sandboxed agent demo"
+                }
+            ]
+        },
+        {
+            "name": "Services",
+            "children": [
+                {
+                    "name": "AI Readiness Assessment",
+                    "href": "/services/ai-readiness-assessment",
+                    "description": "Microsoft's 7-pillar readiness framework"
+                },
+                {
+                    "name": "AI Agent Implementation",
+                    "href": "/services/ai-agent-implementation",
+                    "description": "Custom B2B agents, design to production"
+                },
+                {
+                    "name": "Copilot Implementation",
+                    "href": "/services/copilot-implementation",
+                    "description": "Custom Copilot for D365 and Oracle NetSuite"
+                }
+            ]
+        },
+        {
+            "name": "Insights",
+            "children": [
+                {
+                    "name": "Blogs",
+                    "href": "/insights/blogs",
+                    "description": "Ideas and practical AI perspectives"
+                },
+                {
+                    "name": "Events",
+                    "href": "/insights/events",
+                    "description": "Join upcoming sessions and roundtables"
+                },
+                {
+                    "name": "Videos",
+                    "href": "/insights/videos",
+                    "description": "Webinars, workshops & live sessions"
+                }
+            ]
+        }
+    ],
+    "agents": [
+        {
+            "icon": "/section-five-icon-one.svg",
+            "websitelink": "https://kpod.kaispe.com/",
+            "slug": "mydeliverymate",
+            "name": "MyDeliveryMate",
+            "function": "Delivery Management",
+            "fullname": "KPoD – Delivery Management Solution",
+            "headline": "AI-Powered Delivery Coordination for KPoD",
+            "worksWith": "KPoD (KAISPE's delivery operations SaaS application)",
+            "worksWithShort": "KPoD",
+            "summary": "MyDeliveryMate helps delivery and logistics teams get instant answers on shipment status, delivery scheduling, and order tracking, without digging through KPoD portal manually or waiting on another team to respond. It turns delivery coordination from a lookup task into a conversation.",
+            "metaTitle": "MyDeliveryMate — AI Agent for Delivery Management | KAISPE",
+            "metaDescription": "MyDeliveryMate is an AI agent for KPoD that answers shipment status, scheduling, and order tracking questions instantly, so delivery teams spend less time on lookups.",
+            "whatItDoes": [
+                "MyDeliveryMate is a task-specific AI agent embedded in KPoD, KAISPE's delivery operations application. Dispatchers, drivers, and customer service teams ask about a shipment in plain language and get the answer straight from KPoD's own records.",
+                "Instead of filtering portal screens or chasing another team for an update, delivery coordination becomes a single conversation: where is this order, when will it arrive, and what changed."
+            ],
+            "problemIntro": "Answering a simple delivery question usually means:",
+            "problems": [
+                "Logging into the delivery portal and searching across multiple order and route screens",
+                "Waiting on dispatch or another team to confirm the latest status",
+                "Re-checking schedules manually when a delivery window changes",
+                "Relaying the same update to customers over phone and email"
+            ],
+            "problemOutro": "MyDeliveryMate collapses those lookups into a conversation, so teams answer delivery questions in seconds using KPoD's live data.",
+            "builtInto": "KPoD, KAISPE's delivery operations SaaS application",
+            "capabilities": [
+                {
+                    "title": "Instant shipment status",
+                    "description": "Ask about any order and get its current status, location, and last update."
+                },
+                {
+                    "title": "Delivery scheduling",
+                    "description": "Check, confirm, or flag changes to delivery windows without navigating the portal."
+                },
+                {
+                    "title": "Order tracking",
+                    "description": "Follow an order from dispatch to proof of delivery in one thread."
+                },
+                {
+                    "title": "Exception awareness",
+                    "description": "Surface delayed or failed deliveries so teams act before customers call."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "greeting": "Hi, I'm MyDeliveryMate. Ask me about a shipment, a delivery window, or an order in KPoD.",
+                "starters": [
+                    "What is KPoD?",
+                    "What is MyDeliveryMate?",
+                    "What can the agent do?",
+                    "Which ERPs does KPoD integrate with?",
+                    "How much does KPoD cost?",
+                    "Book a demo"
+                ],
+                "sampleData": "Orders: SO-10482 (Al Noor Trading, 12 cartons) — Out for delivery, driver Hamza, ETA today 14:30, last scan Jebel Ali hub 09:12. SO-10495 (Gulf Retail Co, 3 pallets) — Delivered yesterday 16:05, POD signed by R. Menon. SO-10517 (Crescent Pharma, 40 cartons) — Scheduled Thursday 10:00–12:00, awaiting dispatch. SO-10520 (Desert Foods, 8 pallets) — Delayed, vehicle breakdown, new ETA tomorrow 11:00. SO-10533 (Blue Bay Hotels, 15 cartons) — Failed delivery attempt, recipient unavailable, retry pending."
+            }
+        },
+        {
+            "icon": "/section-five-icon-two.svg",
+            "slug": "myapagent",
+            "name": "MyAPAgent",
+            "websitelink": "https://autoapx.kaispe.com/",
+            "function": "Accounts Payable",
+            "fullname": "AutoAPX – Accounts Payable Automation Software",
+            "headline": "AI-Powered Accounts Payable Assistant",
+            "worksWith": "AutoAPX (KAISPE's accounts payable automation solution)",
+            "worksWithShort": "AutoAPX",
+            "summary": "MyAPAgent gives finance teams a faster way to manage accounts payable — surfacing invoice status, flagging exceptions, and answering AP queries directly inside AutoAPX. It reduces the manual back-and-forth that typically slows down the AP cycle.",
+            "metaTitle": "MyAPAgent — AI Agent for Accounts Payable | KAISPE",
+            "metaDescription": "MyAPAgent is an AI agent for AutoAPX that surfaces invoice status, flags exceptions, and answers AP queries, cutting the manual back-and-forth in the AP cycle.",
+            "whatItDoes": [
+                "MyAPAgent is a task-specific AI agent that works inside AutoAPX, KAISPE's accounts payable automation solution. Finance teams ask about invoices, payments, and exceptions in plain language and get answers from AutoAPX's own records.",
+                "It removes the email threads and spreadsheet lookups that slow the AP cycle, so the team spends its time resolving exceptions rather than finding them."
+            ],
+            "problemIntro": "Managing accounts payable typically involves:",
+            "problems": [
+                "Searching for invoice status across inboxes, approval queues, and the ERP",
+                "Manually spotting mismatches between invoices, purchase orders, and receipts",
+                "Answering repeated vendor questions about when they will be paid",
+                "Chasing approvers to unblock invoices stuck in the workflow"
+            ],
+            "problemOutro": "MyAPAgent brings that context into one conversation, so AP questions get answered in seconds and exceptions surface before they become late payments.",
+            "builtInto": "AutoAPX, KAISPE's accounts payable automation solution",
+            "capabilities": [
+                {
+                    "title": "Invoice status on demand",
+                    "description": "Ask about any invoice and see where it sits in the approval and payment cycle."
+                },
+                {
+                    "title": "Exception flagging",
+                    "description": "Surface invoices with PO, price, or quantity mismatches for review."
+                },
+                {
+                    "title": "Vendor query answers",
+                    "description": "Respond to payment status questions without digging through records."
+                },
+                {
+                    "title": "Approval follow-up",
+                    "description": "Identify stalled approvals and who they are waiting on."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "greeting": "Hi, I'm MyAPAgent. Ask me about an invoice, a vendor payment, or AP exceptions in AutoAPX.",
+                "starters": [
+                    "What's the status of invoice INV-88213?",
+                    "Show me invoices with exceptions",
+                    "When will Orbit Supplies be paid?"
+                ],
+                "sampleData": "Invoices: INV-88213 (Orbit Supplies, AED 18,450) — Approved, scheduled for payment run on the 28th. INV-88220 (Falcon Logistics, AED 6,200) — Exception: price mismatch vs PO-4471 (invoice unit price 12.50, PO 11.80). INV-88231 (Metro Office, AED 2,980) — Pending approval with Finance Manager S. Khan for 6 days. INV-88240 (Orbit Supplies, AED 9,100) — Exception: quantity received 90 vs invoiced 100. INV-88244 (Zenith IT, AED 41,000) — Paid on the 20th, ref PAY-5521."
+            }
+        },
+        {
+            "icon": "/section-five-icon-three.svg",
+            "slug": "myprocurebot",
+            "name": "MyProcureBot",
+            "function": "Procurement",
+            "websitelink": "https://vp.kaispe.com/",
+            "fullname": "Self-Service Vendor Portal",
+            "headline": "AI-Powered Procurement and Vendor Assistant",
+            "worksWith": "Vendor Portal (KAISPE's procurement and supplier management application)",
+            "worksWithShort": "Vendor Portal",
+            "summary": "MyProcureBot streamlines procurement by helping vendors and internal teams navigate sourcing, purchase orders, and vendor queries directly through the agent conversation — cutting down the email threads and manual follow-ups that usually slow procurement down.",
+            "metaTitle": "MyProcureBot — AI Agent for Procurement | KAISPE",
+            "metaDescription": "MyProcureBot is an AI agent for KAISPE Vendor Portal that helps vendors and buyers navigate sourcing, purchase orders, and supplier queries in one conversation.",
+            "whatItDoes": [
+                "MyProcureBot is a task-specific AI agent built into Vendor Portal, KAISPE's procurement and supplier management application. Both suppliers and internal buyers use it to check purchase orders, sourcing requests, and onboarding steps conversationally.",
+                "It replaces long email threads and manual follow-ups with direct answers drawn from Vendor Portal records."
+            ],
+            "problemIntro": "Procurement usually slows down because:",
+            "problems": [
+                "Vendors email buyers to ask about PO status, delivery terms, and documents",
+                "Buyers manually track RFQ responses and supplier onboarding steps",
+                "Information is spread across the portal, email, and the ERP",
+                "Every follow-up adds days to the sourcing cycle"
+            ],
+            "problemOutro": "MyProcureBot answers those questions directly from Vendor Portal, so buyers and suppliers stop waiting on each other.",
+            "builtInto": "Vendor Portal, KAISPE's procurement and supplier management application",
+            "capabilities": [
+                {
+                    "title": "Purchase order lookups",
+                    "description": "Check PO status, line items, and delivery terms in plain language."
+                },
+                {
+                    "title": "Sourcing support",
+                    "description": "Track RFQs and supplier responses without manual spreadsheets."
+                },
+                {
+                    "title": "Vendor self-service",
+                    "description": "Let suppliers answer their own questions about orders and documents."
+                },
+                {
+                    "title": "Onboarding guidance",
+                    "description": "Walk new vendors through required registration steps and documents."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "video": "/myprocurebot-video.mp4",
+                "greeting": "Hi, I'm MyProcureBot. Ask me about purchase orders, RFQs, or vendor onboarding in Vendor Portal.",
+                "starters": [
+                    "What's the status of PO-4471?",
+                    "Which RFQs are still open?",
+                    "What documents does a new vendor need?"
+                ],
+                "sampleData": "Purchase orders: PO-4471 (Falcon Logistics, packaging materials, AED 23,600) — Confirmed by vendor, partial delivery received (90 of 100 units). PO-4488 (Zenith IT, 20 laptops) — Awaiting vendor acknowledgement, sent 3 days ago. PO-4502 (Metro Office, stationery) — Closed. RFQs: RFQ-221 (Warehouse racking) — 2 of 4 suppliers responded, closes Monday. RFQ-224 (Cleaning services annual) — Open, no responses yet. Vendor onboarding requires: trade license, VAT certificate, bank letter, signed code of conduct."
+            }
+        },
+        {
+            "icon": "/section-five-icon-four.svg",
+            "slug": "hayan",
+            "name": "Hayan",
+            "function": "Care Services",
+            "websitelink": "https://www.kaispecare.com/",
+            "fullname": "AI-Powered Healthcare Solution Built for Outpatient Clinics",
+            "headline": "AI-Powered Patient Support for KAISPECare",
+            "worksWith": "KAISPECare (KAISPE's care services SaaS application)",
+            "worksWithShort": "KAISPECare",
+            "summary": "Hayan supports patient registration, appointment booking, care coordination and patient support within KAISPECare, giving users a faster, more direct way to get the information and assistance they need without navigating the full application manually.",
+            "metaTitle": "Hayan — AI Agent for Patient Care Services | KAISPE",
+            "metaDescription": "Hayan is an AI agent for KAISPECare that supports patient registration, appointment booking, and care coordination, so patients and staff get help faster.",
+            "whatItDoes": [
+                "Hayan is a task-specific AI agent embedded in KAISPECare, KAISPE's care services application. Patients and care staff use it to register, book appointments, and coordinate care without navigating the full application.",
+                "It gives users a direct way to get the information and assistance they need, while keeping the care team focused on care."
+            ],
+            "problemIntro": "Without an assistant, patients and staff often have to:",
+            "problems": [
+                "Navigate multiple screens to register or update patient details",
+                "Call the front desk to find and book an available appointment",
+                "Coordinate follow-ups across care teams manually",
+                "Answer the same routine questions repeatedly"
+            ],
+            "problemOutro": "Hayan turns those steps into a guided conversation inside KAISPECare.",
+            "builtInto": "KAISPECare, KAISPE's care services SaaS application",
+            "capabilities": [
+                {
+                    "title": "Patient registration",
+                    "description": "Guide new patients through registration step by step."
+                },
+                {
+                    "title": "Appointment booking",
+                    "description": "Find available slots and book or reschedule appointments."
+                },
+                {
+                    "title": "Care coordination",
+                    "description": "Keep patients and care teams aligned on next steps."
+                },
+                {
+                    "title": "Patient support",
+                    "description": "Answer routine questions about visits, preparation, and services."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "greeting": "Hi, I'm Hayan. I can help you register, book an appointment, or answer questions about your care in KAISPECare.",
+                "starters": [
+                    "Book a physiotherapy appointment next week",
+                    "How do I register as a new patient?",
+                    "What should I bring to my first visit?"
+                ],
+                "sampleData": "Services: General Practice, Physiotherapy, Home Nursing, Dietitian. Available slots next week: Physiotherapy — Mon 09:00, Tue 15:30, Thu 11:00 (Dr. Leila Haddad). General Practice — Mon 10:00, Wed 14:00 (Dr. Omar Faris). Dietitian — Wed 09:30. Registration requires full name, date of birth, phone, Emirates ID or passport, and insurance card if applicable. First visit: arrive 15 minutes early, bring ID, insurance card, and any current medications list."
+            }
+        },
+        {
+            "icon": "/section-five-icon-five.svg",
+            "slug": "kspquotenexus",
+            "name": "KSPQuoteNexus",
+            "function": "Sales Quoting",
+            "websitelink": "https://www.kaispe.com/solutions/microsoft-dynamics-365-supply-chain/",
+            "headline": "AI-Powered Sales Quoting for Dynamics 365",
+            "fullname": "Microsoft Dynamics 365 F&SCM",
+            "worksWith": "Microsoft Dynamics 365 Finance and Supply Chain",
+            "worksWithShort": "Dynamics 365 F&SCM",
+            "summary": "KSPQuoteNexus autonomously helps sales teams move faster with Dynamics 365 F&SCM — searching items, suggesting relevant discounts, and generating sales quotes directly within the system sales teams already use. What used to take multiple manual steps becomes a single guided interaction.",
+            "metaTitle": "KSPQuoteNexus — AI Sales Quoting Agent for D365 | KAISPE",
+            "metaDescription": "KSPQuoteNexus is an AI agent for Microsoft Dynamics 365 F&SCM that searches items, suggests discounts, and generates sales quotes in one step.",
+            "whatItDoes": [
+                "KSPQuoteNexus is a task-specific AI agent that works directly with Microsoft Dynamics 365 Finance and Supply Chain. It helps sales teams search items, get intelligent discount suggestions, and generate complete sales quotes — all within a single guided interaction, without logging into the system they already work in.",
+                "Instead of manually searching item catalogs, cross-checking pricing rules, and building quotes line by line, sales teams simply describe what the customer needs — and MySalesQuoteNexus handles the lookup, pricing logic, and quote generation.",
+                "It's built for the reality of B2B sales: fast-moving deals, complex item catalogs, and pricing structures that shift by customer, volume, and negotiation. Rather than replacing the sales rep's judgment, it removes the manual overhead that slows a quote from conversation to document."
+            ],
+            "problemIntro": "Generating a sales quote inside an ERP system is rarely a one-step task. A sales rep typically has to:",
+            "problems": [
+                "Search for the right items across a large, often inconsistently structured catalog",
+                "Manually check pricing, customer-specific agreements, and applicable discount rules",
+                "Cross-reference stock availability before committing to terms",
+                "Assemble everything into a formatted quote — and do it again for every revision"
+            ],
+            "problemOutro": "Each of these steps is a place where quotes slow down, errors creep in, or reps default to guesswork instead of the system's actual pricing logic. MySalesQuoteNexus collapses this multi-step process into a single conversational interaction — so quotes get generated in minutes, using the system's own data, not a rep's memory of the price list.",
+            "builtInto": "Microsoft Dynamics 365 Finance and Supply Chain — built using Microsoft Copilot Studio and Azure AI Foundry, inheriting the same security, data governance, and access controls already governing your D365 environment",
+            "capabilities": [
+                {
+                    "title": "Conversational item search",
+                    "description": "Find the right products or SKUs by describing what's needed, instead of navigating catalog menus."
+                },
+                {
+                    "title": "Intelligent discount suggestions",
+                    "description": "Surfaces applicable pricing rules and discount structures based on customer, volume, and existing agreements."
+                },
+                {
+                    "title": "End-to-end quote generation",
+                    "description": "Produces a complete, D365-native sales quote ready for review or revision."
+                },
+                {
+                    "title": "Native Dynamics 365 integration",
+                    "description": "Works with the system of record, with no data duplication or manual re-entry."
+                },
+                {
+                    "title": "Built on Microsoft's secure AI stack",
+                    "description": "Inherits Dynamics 365's existing governance, security, and access controls."
+                }
+            ],
+            "service": "copilot-implementation",
+            "demo": {
+                "greeting": "Hi, I'm KSPQuoteNexus. Tell me what your customer needs and I'll find items, suggest discounts, and draft a quote from Dynamics 365.",
+                "starters": [
+                    "Quote 50 industrial LED panels for Al Noor Trading",
+                    "What discounts apply to Gulf Retail Co?",
+                    "Find stainless steel fittings under AED 40"
+                ],
+                "sampleData": "Items: ITM-LED-600 Industrial LED panel 600x600 — list AED 145, stock 320. ITM-LED-1200 LED panel 1200x300 — list AED 168, stock 85. ITM-SSF-12 Stainless steel fitting 12mm — list AED 28, stock 1,400. ITM-SSF-20 Stainless steel fitting 20mm — list AED 36, stock 960. ITM-CAB-25 Cable tray 2.5m — list AED 92, stock 210. Customers: Al Noor Trading — trade agreement 8% on lighting, volume discount extra 4% for 50+ units. Gulf Retail Co — 5% on all items, payment terms Net 45. Crescent Pharma — no agreement, standard pricing. VAT 5%."
+            }
+        },
+        {
+            "icon": "/section-five-icon-six.svg",
+            "slug": "airesearchpubguard",
+            "name": "AIResearchPubGuard",
+            "function": "Secure Research",
+            "headline": "AI-Assisted Research for Copyrighted Publications",
+            "worksWith": "Microsoft SharePoint Document Library",
+            "worksWithShort": "Microsoft SharePoint",
+            "summary": "AIResearchPubGuard gives staff and authorized volunteers a secure way to interact with copyrighted engineering publications — enabling AI-assisted research without compromising publisher licensing terms or data security. Built entirely on Microsoft's secure AI infrastructure, it's designed for organizations that need AI-powered research capability without the compliance risk.",
+            "metaTitle": "AIResearchPubGuard — AI Agent for Secure Research | KAISPE",
+            "metaDescription": "AIResearchPubGuard is an AI agent for SharePoint that enables AI-assisted research on copyrighted publications while respecting licensing terms and data security.",
+            "whatItDoes": [
+                "AIResearchPubGuard is a task-specific AI agent that works over a Microsoft SharePoint Document Library of licensed engineering publications. Authorized staff and volunteers ask research questions and receive answers grounded in the library, with references to the source documents.",
+                "Because it is built entirely on Microsoft's secure AI infrastructure, content stays within the organization's tenant and access follows existing SharePoint permissions."
+            ],
+            "problemIntro": "Research on licensed publications is hard to scale because:",
+            "problems": [
+                "Public AI tools risk exposing copyrighted content and breaching licensing terms",
+                "Finding the relevant section across hundreds of long publications is slow",
+                "Access needs to be limited to authorized staff and volunteers",
+                "Answers must be traceable back to their source"
+            ],
+            "problemOutro": "AIResearchPubGuard enables AI-assisted research while keeping licensed content governed and secure.",
+            "builtInto": "Microsoft SharePoint Document Library, on Microsoft's secure AI infrastructure",
+            "capabilities": [
+                {
+                    "title": "Grounded research answers",
+                    "description": "Answers drawn only from the licensed library, with source references."
+                },
+                {
+                    "title": "Licensing-aware responses",
+                    "description": "Summarizes and points to content rather than reproducing full copyrighted text."
+                },
+                {
+                    "title": "Permission-based access",
+                    "description": "Respects existing SharePoint and Microsoft Entra ID permissions."
+                },
+                {
+                    "title": "Tenant-contained data",
+                    "description": "Content never leaves the organization's Microsoft environment."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "greeting": "Hi, I'm AIResearchPubGuard. Ask a research question and I'll answer from the licensed engineering library with source references.",
+                "starters": [
+                    "What are the recommended inspection intervals for pressure vessels?",
+                    "Summarize guidance on corrosion allowance",
+                    "Can you give me the full text of a standard?"
+                ],
+                "sampleData": "Library (sample, licensed): 'Pressure Equipment Inspection Guide, 4th ed.' §5.2 recommends external visual inspection at least every 5 years and internal inspection at half the remaining corrosion life or 10 years, whichever is less. 'Corrosion Engineering Handbook' §3.1 describes corrosion allowance as extra thickness beyond design minimum, typically 1.5–3 mm for carbon steel in mild service. 'Welding Quality Practices' §7 covers NDT methods: radiography, ultrasonic testing, magnetic particle, dye penetrant. Licensing rule: never reproduce more than a short excerpt; summarize and cite section numbers."
+            }
+        },
+        {
+            "icon": "/section-five-icon-seven.svg",
+            "slug": "myinventorysearch",
+            "name": "MyInventorySearch",
+            "function": "Inventory Search",
+            "headline": "AI-Powered Conversational Inventory Search",
+            "worksWith": "Any inventory management system or ERP",
+            "worksWithShort": "Any inventory system or ERP",
+            "summary": "MyInventorySearch gives warehouse and operations teams a fast, conversational way to search thousands and thousands of inventory items — checking stock levels, locations, and item details without navigating multiple screens or reports.",
+            "metaTitle": "MyInventorySearch — AI Agent for Inventory Search | KAISPE",
+            "metaDescription": "MyInventorySearch is an AI agent for any inventory system or ERP that lets teams search stock levels, locations, and item details conversationally.",
+            "whatItDoes": [
+                "MyInventorySearch is a task-specific AI agent that connects to your inventory management system or ERP. Warehouse and operations teams describe the item they need and get stock levels, locations, and item details instantly.",
+                "It is designed for large catalogs where the right item is hard to find by code or exact name alone."
+            ],
+            "problemIntro": "Finding inventory information usually means:",
+            "problems": [
+                "Remembering exact item codes or names to search the system",
+                "Opening multiple screens and reports to see stock across locations",
+                "Walking the warehouse to confirm what the system should already know",
+                "Asking a colleague who knows the catalog better"
+            ],
+            "problemOutro": "MyInventorySearch replaces those steps with a single conversational search.",
+            "builtInto": "Your existing inventory management system or ERP",
+            "capabilities": [
+                {
+                    "title": "Natural-language search",
+                    "description": "Find items by description, attributes, or partial codes."
+                },
+                {
+                    "title": "Stock levels by location",
+                    "description": "See on-hand, reserved, and available quantities across warehouses."
+                },
+                {
+                    "title": "Bin and location lookup",
+                    "description": "Know exactly where an item is stored."
+                },
+                {
+                    "title": "Item details",
+                    "description": "Get specifications, units, and alternates in one answer."
+                }
+            ],
+            "service": "ai-agent-implementation",
+            "demo": {
+                "greeting": "Hi, I'm MyInventorySearch. Describe an item and I'll find stock levels, locations, and details.",
+                "starters": [
+                    "Do we have 20mm stainless fittings in Dubai?",
+                    "Where are the 600x600 LED panels stored?",
+                    "Find an alternate for cable tray 2.5m"
+                ],
+                "sampleData": "Inventory: ITM-SSF-20 Stainless steel fitting 20mm — Dubai WH bin A-14-3: 640 on hand (120 reserved); Abu Dhabi WH bin C-02-1: 320. ITM-LED-600 LED panel 600x600 — Dubai WH bin D-07-2: 320 on hand. ITM-CAB-25 Cable tray 2.5m — Dubai WH yard Y-3: 210; alternate ITM-CAB-30 Cable tray 3.0m — Abu Dhabi WH Y-1: 140. ITM-GLV-NT Nitrile gloves (box of 100) — Dubai WH bin B-01-5: 1,200 boxes."
+            }
+        }
+    ],
+    "services": [
+        {
+          "slug": "ai-readiness-assessment",
+          "name": "AI Readiness Assessment",
+          "tagline": "Know where you stand before you build",
+          "summary": "An honest, structured picture of your organization's AI readiness, evaluated across the seven pillars Microsoft recommends for successful AI adoption."
+        },
+        {
+          "slug": "ai-agent-implementation",
+          "name": "AI Agent Implementation",
+          "tagline": "Custom B2B agents, built to run real business processes",
+          "summary": "We design, develop, and deploy task-specific AI agents with Copilot Studio, Azure AI Foundry, and Azure DevOps, engineered around the process you need automated."
+        },
+        {
+          "slug": "copilot-implementation",
+          "name": "Copilot Implementation",
+          "tagline": "Custom Copilot for the ERP and CRM systems you already run",
+          "summary": "Copilot experiences tailored to your configuration of Dynamics 365 Finance and Supply Chain, Dynamics 365 CRM, or Oracle NetSuite."
+        }
+      ]
+}

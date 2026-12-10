@@ -1,0 +1,148 @@
+{
+    "agent": {
+      "name": "KPoD",
+      "fullName": "KAISPE Proof of Delivery",
+      "aiAgent": "MyDeliveryMate",
+      "developer": "KAISPE",
+      "description": "KPoD is a cloud-based electronic proof of delivery (ePoD) and delivery management platform. MyDeliveryMate is its AI agent that makes the delivery operation conversational and autonomous.",
+      "industries": ["Logistics", "Retail", "Healthcare", "Distribution"],
+      "integrations": ["Microsoft Dynamics 365", "SAP", "Oracle NetSuite", "Eclipse", "REST API"],
+      "website": "https://kpod.kaispe.com",
+      "portal": "https://kpodportal.kaispe.com",
+      "contact": {
+        "email": "info@kaispe.com",
+        "phones": ["+1 315 791 4472", "+1 312 800 8664"],
+        "websites": ["kpod.kaispe.com", "www.kaispe.com"]
+      }
+    },
+  
+    "answers": [
+      {
+        "keywords": ["hi", "hello", "hey", "salam", "assalam", "good morning", "good evening"],
+        "reply": "Hello! I'm the KPoD assistant. Ask me about KPoD, the MyDeliveryMate AI agent, integrations, our customers or how to contact us."
+      },
+      {
+        "keywords": ["thanks", "thank you", "shukriya"],
+        "reply": "You're welcome! Let me know if you have any other questions about KPoD."
+      },
+      {
+        "keywords": ["what is kpod", "about kpod", "what does kpod do", "what is this", "tell me about"],
+        "reply": "KPoD (KAISPE Proof of Delivery) is a cloud-based platform that replaces paper delivery receipts with digital proof of delivery and real-time tracking. It connects the order to its real-world outcome."
+      },
+      {
+        "keywords": ["mydeliverymate", "ai agent", "ai assistant", "what is mydeliverymate", "copilot"],
+        "reply": "MyDeliveryMate is our AI agent for delivery operations. It is conversational, context-aware and autonomous, and it is built with Microsoft Copilot Studio."
+      },
+      {
+        "keywords": ["what can the agent do", "agent do", "unassigned", "assign", "assignment", "exceptions", "create schedule"],
+        "reply": "You ask a question like \"What's still unassigned today?\". The agent understands the order, driver, vehicle and delivery context, then creates schedules, assists with assignment and surfaces exceptions. It returns the result to you."
+      },
+      {
+        "keywords": ["so-10482", "10482", "where is order", "status of order"],
+        "reply": "Order SO-10482 (Al Noor Trading, 12 cartons) is out for delivery. Driver Hamza, ETA today 14:30. Last scan: Jebel Ali hub at 09:12. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["delayed", "delay", "late delivery", "deliveries are delayed"],
+        "reply": "In today's sandbox schedule, SO-10520 (Desert Foods, 8 pallets) is delayed due to a vehicle breakdown. New ETA is tomorrow 11:00. SO-10533 (Blue Bay Hotels) had a failed attempt and is pending retry."
+      },
+      {
+        "keywords": ["human", "human in control", "automatic", "autonomous"],
+        "reply": "MyDeliveryMate is designed to be Human-in-Control, so your team stays in charge of the delivery operation."
+      },
+      {
+        "keywords": ["how does it work", "process", "workflow", "steps", "route optimization", "route"],
+        "reply": "The workflow has 7 steps: Order, Plan & Assign, Route Optimization, Driver Mobile, Live Tracking, Digital Proof and Back-Office Visibility."
+      },
+      {
+        "keywords": ["feature", "features", "capabilities", "what can it do"],
+        "reply": "KPoD offers a mobile proof-of-delivery app for drivers, a web portal for orders and fleet management, route optimization, real-time tracking with customer alerts, the MyDeliveryMate AI agent, and ERP and API integrations."
+      },
+      {
+        "keywords": ["mobile app", "driver app", "android", "ios", "iphone", "app for drivers"],
+        "reply": "Drivers use the KPoD mobile app on Android or iOS to capture customer e-signatures, delivery notes, and photos stamped with time, date and GPS location."
+      },
+      {
+        "keywords": ["signature", "signatures", "e-signature", "esignature"],
+        "reply": "Drivers capture the customer's e-signature on the mobile app at the time of delivery, together with notes and photos."
+      },
+      {
+        "keywords": ["photo", "photos", "gps", "timestamp", "picture"],
+        "reply": "Delivery photos are stamped with the time, date and GPS location, so you have reliable evidence for every delivery."
+      },
+      {
+        "keywords": ["offline", "no internet", "no signal", "without internet", "connectivity"],
+        "reply": "Yes. The mobile app supports offline connectivity. Drivers can log deliveries offline, and the data syncs once internet returns."
+      },
+      {
+        "keywords": ["order management", "fleet", "schedule", "dispatch", "dispatcher", "damaged", "partial delivery", "returns"],
+        "reply": "The web portal lets your operations team manage orders, schedule drivers and vehicles, prioritize deliveries, and handle damaged returns and partial deliveries."
+      },
+      {
+        "keywords": ["tracking", "track", "eta", "notification", "notifications", "alert", "alerts", "live status"],
+        "reply": "KPoD gives you live delivery tracking and sends automated notifications to customers with accurate ETAs."
+      },
+      {
+        "keywords": ["standalone", "without erp", "without an erp", "need erp", "need an erp", "require erp", "require an erp", "no erp", "independent", "independently"],
+        "reply": "You don't need an ERP. KPoD works standalone or ERP-connected, so you can start independently and integrate when needed."
+      },
+      {
+        "keywords": ["erp", "dynamics", "business central", "sap", "netsuite", "oracle", "eclipse", "integration", "integrations", "integrate", "microsoft"],
+        "reply": "KPoD integrates with Microsoft Dynamics 365, SAP, Oracle NetSuite and Eclipse."
+      },
+      {
+        "keywords": ["api", "rest api", "developer", "developers", "custom integration"],
+        "reply": "Yes, KPoD includes a REST API for custom integrations. Technical API documentation is available on our website."
+      },
+      {
+        "keywords": ["industry", "industries", "who is it for", "healthcare", "retail", "logistics", "distribution"],
+        "reply": "KPoD is built for businesses in logistics, retail, healthcare and distribution."
+      },
+      {
+        "keywords": ["clients", "who uses", "case study", "success story", "references", "which companies", "countries"],
+        "reply": "KPoD is used by an airline aviation service in the US (4 operating companies), a steel distributor across South Africa and Zimbabwe (7 companies, with a published Microsoft and KAISPE success story), and a mining company in Dubai. In Pakistan, Yunus Textile is in pilot and integration discussions."
+      },
+      {
+        "keywords": ["scale", "scalable", "grow", "how many drivers", "multi company", "multi-company", "small business"],
+        "reply": "You can start with 1 driver and grow to 100+ drivers, from 1 dispatcher to multiple back-office teams, and from 1 company to multi-company operations, without rebuilding."
+      },
+      {
+        "keywords": ["technology", "tech stack", "azure", "cloud", "built on"],
+        "reply": "KPoD runs on Microsoft Azure, the MyDeliveryMate AI layer is built with Microsoft Copilot Studio, and the mobile app is available on Android and iOS with offline connectivity."
+      },
+      {
+        "keywords": ["secure", "security", "role based", "permissions", "audit", "auditability", "access control"],
+        "reply": "KPoD includes role-based access, governed workflows and auditability."
+      },
+      {
+        "keywords": ["price", "pricing", "cost", "how much", "plan", "plans", "subscription", "quote"],
+        "reply": "Pricing depends on your setup. Please contact us at info@kaispe.com or +1 315 791 4472 for a quote."
+      },
+      {
+        "keywords": ["free trial", "trial", "try it", "sign up", "signup", "register"],
+        "reply": "You can sign up for a free trial on our website: https://kpod.kaispe.com"
+      },
+      {
+        "keywords": ["demo", "book a demo", "walkthrough", "presentation"],
+        "reply": "You can book a product demo on our website: https://kpod.kaispe.com"
+      },
+      {
+        "keywords": ["login", "log in", "sign in", "portal"],
+        "reply": "You can log in to the KPoD web portal here: https://kpodportal.kaispe.com"
+      },
+      {
+        "keywords": ["documentation", "docs", "guide", "guides", "faq", "support", "manual"],
+        "reply": "User guides, FAQs and technical API documentation are available on our website: https://kpod.kaispe.com"
+      },
+      {
+        "keywords": ["contact", "email", "phone", "call", "reach", "talk to someone", "sales", "address"],
+        "reply": "You can email info@kaispe.com or call +1 315 791 4472 or +1 312 800 8664. Websites: kpod.kaispe.com and www.kaispe.com."
+      }
+    ],
+  
+    "offTopic": {
+      "keywords": ["weather", "football", "cricket", "news", "joke", "movie", "politics", "bitcoin", "song", "recipe"],
+      "reply": "I can only answer questions about KPoD and our delivery management platform."
+    },
+  
+    "defaultReply": "I don't have that information. Please contact us at info@kaispe.com or +1 315 791 4472 for more details."
+  }
