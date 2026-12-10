@@ -99,7 +99,7 @@ export default function SectionTwo() {
                                             variant="outline"
                                             className={agentActionBtnClass}
                                         >
-                                            {`Learn more`}
+                                            {`Learn More`}
                                         </ArrowLink>
                                         <ArrowLink
                                             href={`/solutions/try-an-agent?agent=${agent.slug}`}

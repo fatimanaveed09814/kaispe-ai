@@ -18,7 +18,7 @@ export default function SectionOne() {
             }
         >
             <ArrowLink href="#agents" icon="down" className="text-[#111111] bg-[#FFFFFF] hover:bg-[#FFFFFF]/80">
-                Jump to agents
+                Jump to Agents
             </ArrowLink>
             <ArrowLink href="/solutions/try-an-agent" variant="outline" className="text-white hover:bg-[#FFFFFF0F]/80 border border-[#FFFFFF26]">
                 Try an Agent Now

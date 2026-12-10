@@ -187,7 +187,7 @@
 
 .cw-row {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.5rem;
   max-width: 92%;
 }
@@ -457,8 +457,8 @@
 .cw-footer-mistakes {
   margin: 0;
   text-align: center;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.75rem;
+  line-height: 1.45;
   color: rgba(0, 0, 0, 0.5);
 }
 
@@ -472,17 +472,17 @@
   margin: 0;
   display: flex;
   align-items: flex-start;
-  gap: 0.625rem;
-  font-size: 1rem;
-  line-height: 1.5;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: rgba(0, 0, 0, 0.5);
 }
 
 .cw-footer-sandbox-icon {
-  margin-top: 0.125rem;
+  margin-top: 0.05rem;
   flex-shrink: 0;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.0625rem;
+  height: 1.0625rem;
 }
 
 .cw-toggle {

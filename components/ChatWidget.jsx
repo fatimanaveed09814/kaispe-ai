@@ -357,8 +357,8 @@ export default function ChatWidget({
                 <img
                   src="/info-icon.png"
                   alt=""
-                  width={20}
-                  height={20}
+                  width={17}
+                  height={17}
                   className="cw-footer-sandbox-icon"
                 />
                 <span>
