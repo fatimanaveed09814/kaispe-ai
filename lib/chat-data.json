@@ -74,7 +74,7 @@
         "reply": "Yes. The mobile app supports offline connectivity. Drivers can log deliveries offline, and the data syncs once internet returns."
       },
       {
-        "keywords": ["order management", "fleet", "schedule", "dispatch", "dispatcher", "damaged", "partial delivery", "returns"],
+        "keywords": ["order management", "fleet management", "dispatcher portal", "dispatcher", "damaged", "partial delivery", "returns"],
         "reply": "The web portal lets your operations team manage orders, schedule drivers and vehicles, prioritize deliveries, and handle damaged returns and partial deliveries."
       },
       {
@@ -136,6 +136,38 @@
       {
         "keywords": ["contact", "email", "phone", "call", "reach", "talk to someone", "sales", "address"],
         "reply": "You can email info@kaispe.com or call +1 315 791 4472 or +1 312 800 8664. Websites: kpod.kaispe.com and www.kaispe.com."
+      },
+      {
+        "keywords": ["delivery success rate this month compared to last month", "delivery success rate", "success rate this month", "success rate compared", "on-time rate"],
+        "reply": "Delivery success rate (sandbox sample):\n\n• This month (Dec 1–10): 94.2% on-time / first-attempt success (412 of 437 stops).\n• Last month (Nov): 91.8% (1,089 of 1,186 stops).\n\nChange: +2.4 points vs last month. Main gains came from fewer failed attempts in Zone B and faster hub handoffs. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["give me a summary of this week deliveries", "summary of this week", "this week deliveries", "week deliveries", "weekly delivery summary"],
+        "reply": "This week's delivery summary (Mon–Thu, sandbox sample):\n\n• Total stops scheduled: 186\n• Completed: 171 (92%)\n• Out for delivery now: 9\n• Pending dispatch: 4\n• Failed / rescheduled: 2 (SO-10533 retry, SO-10520 vehicle issue)\n• Avg. stops per driver: 23\n\nPeak day: Wednesday (58 stops). Lightest: Monday (38 stops). (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["where should we focus to improve efficiency", "focus to improve efficiency", "improve efficiency", "where should we focus", "efficiency focus"],
+        "reply": "Efficiency focus areas this week (sandbox sample):\n\n| Area | Impact | Notes |\n| --- | --- | --- |\n| Zone C routing | High | 3 drivers averaged 18% extra km vs plan |\n| Hub B handoff | Medium | Avg. 22 min dwell; target under 15 min |\n| Afternoon slots | Medium | 6 late ETAs after 16:00 on Thu |\n\nRecommendation: tighten Zone C sequencing and add a second dock window at Hub B before peak. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["what orders are pending dispatch right now", "pending dispatch", "orders pending dispatch", "awaiting dispatch", "not dispatched"],
+        "reply": "Orders pending dispatch right now (sandbox sample):\n\n| Order | Customer | Units | Priority | Planned route |\n| --- | --- | --- | --- | --- |\n| SO-10601 | Al Noor Trading | 12 | Standard | R-14 (AM) |\n| SO-10605 | Desert Foods | 8 | High | R-14 (AM) |\n| SO-10612 | Blue Bay Hotels | 4 | Urgent | R-09 (PM) |\n\nTotal: 3 orders, 24 units. Assign from Dispatch → Today's unassigned. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["show me the current workload for driver karen", "workload for driver karen", "driver karen", "karen workload", "karen schedule"],
+        "reply": "Current workload — Driver Karen (sandbox sample):\n\n| Stop | Order | Customer | Status | ETA |\n| --- | --- | --- | --- | --- |\n| 1 | SO-10588 | Gulf Retail Co. | Delivered | 09:40 |\n| 2 | SO-10591 | Metro Supplies | Out for delivery | 11:15 |\n| 3 | SO-10594 | Sunfield Clinic | Not started | 13:00 |\n\nToday: 3 assigned stops (1 done, 1 active, 1 upcoming). Vehicle: VAN-07. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["is the delivery load properly balanced between the drivers", "delivery load properly balanced", "delivery load balanced", "load balanced", "balanced between drivers", "driver balance", "workload balanced"],
+        "reply": "Driver load balance — today (sandbox sample):\n\nKaren: 3 stops (light)\nHamza: 7 stops (heavy)\nOmar: 5 stops (balanced)\nSara: 6 stops (balanced)\n\nVerdict: Not fully balanced — Hamza is ~40% above the team average. Consider moving 2 stops from Hamza to Karen or Omar on R-14. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["which orders are urgent", "orders are urgent", "urgent orders", "priority orders", "rush orders"],
+        "reply": "Urgent orders (sandbox sample):\n\n| Order | Customer | Due | Reason |\n| --- | --- | --- | --- |\n| SO-10612 | Blue Bay Hotels | Today PM | SLA — event setup |\n| SO-10482 | Al Noor Trading | Today | Customer callback — partial OK |\n| SO-10520 | Desert Foods | Tomorrow | Delayed — expedite retry |\n\nDispatch these before 14:00 where possible. (Sandbox sample data.)"
+      },
+      {
+        "keywords": ["drivers list", "driver list", "list of drivers", "all drivers", "who are the drivers"],
+        "reply": "Active drivers (sandbox sample):\n\n| Driver | Vehicle | Stops today | Status |\n| --- | --- | --- | --- |\n| Karen | VAN-07 | 3 | On route |\n| Hamza | TRK-02 | 7 | On route |\n| Omar | VAN-11 | 5 | On route |\n| Sara | VAN-03 | 6 | On route |\n\nTotal: 4 drivers, 21 stops assigned. (Sandbox sample data.)"
       }
     ],
   

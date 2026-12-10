@@ -24,6 +24,112 @@ function renderText(text) {
   );
 }
 
+function splitTableCells(line) {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((cell) => cell.trim());
+}
+
+function isTableSeparatorLine(line) {
+  const cells = splitTableCells(line);
+  return cells.length > 0 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function isMarkdownTableRow(line) {
+  const trimmed = line.trim();
+  if (!trimmed.includes("|")) return false;
+  return splitTableCells(trimmed).length >= 2;
+}
+
+function parseMarkdownTable(lines) {
+  const rows = lines.filter((line) => !isTableSeparatorLine(line)).map(splitTableCells);
+  if (rows.length === 0) return null;
+  const [headers, ...body] = rows;
+  return { headers, body };
+}
+
+/** Splits bot text into plain-text and markdown-table blocks. */
+function parseMessageBlocks(text) {
+  const lines = text.split("\n");
+  const blocks = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    if (isMarkdownTableRow(lines[i])) {
+      const tableLines = [];
+      while (i < lines.length && (isMarkdownTableRow(lines[i]) || isTableSeparatorLine(lines[i]))) {
+        tableLines.push(lines[i]);
+        i += 1;
+      }
+      const table = parseMarkdownTable(tableLines);
+      if (table) blocks.push({ type: "table", table });
+      continue;
+    }
+
+    const textLines = [];
+    while (i < lines.length && !isMarkdownTableRow(lines[i])) {
+      textLines.push(lines[i]);
+      i += 1;
+    }
+    const content = textLines.join("\n");
+    if (content.length > 0) blocks.push({ type: "text", content });
+  }
+
+  return blocks;
+}
+
+function ChatTable({ headers, body }) {
+  return (
+    <div className="cw-table-wrap">
+      <table className="cw-table">
+        <thead>
+          <tr>
+            {headers.map((header, i) => (
+              <th key={i} scope="col">
+                {header}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {body.map((row, rowIndex) => (
+            <tr key={rowIndex}>
+              {headers.map((_, colIndex) => (
+                <td key={colIndex}>{row[colIndex] ?? ""}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function renderMessageContent(text) {
+  const blocks = parseMessageBlocks(text);
+  if (blocks.length === 1 && blocks[0].type === "text") {
+    return renderText(text);
+  }
+
+  return blocks.map((block, i) => {
+    if (block.type === "table") {
+      return <ChatTable key={i} headers={block.table.headers} body={block.table.body} />;
+    }
+    return (
+      <span key={i} className="cw-msg-text">
+        {renderText(block.content)}
+      </span>
+    );
+  });
+}
+
+function messageHasTable(text) {
+  return parseMessageBlocks(text).some((block) => block.type === "table");
+}
+
 function UserAvatar() {
   return (
     <span className="cw-avatar cw-avatar--user" aria-hidden="true">
@@ -40,19 +146,20 @@ function ProfileIcon({ src }) {
   );
 }
 
-function BotBubble({ profileIconSrc, className = "", children }) {
+function BotBubble({ profileIconSrc, className = "", rich = false, children }) {
+  const bubbleClass = `cw-msg cw-bot ${rich ? "cw-msg--rich" : ""} ${className}`.trim();
   if (!profileIconSrc) {
-    return <div className={`cw-msg cw-bot ${className}`.trim()}>{children}</div>;
+    return <div className={bubbleClass}>{children}</div>;
   }
   return (
     <div className="cw-row cw-row--bot">
       <ProfileIcon src={profileIconSrc} />
-      <div className={`cw-msg cw-bot ${className}`.trim()}>{children}</div>
+      <div className={bubbleClass}>{children}</div>
     </div>
   );
 }
 
-function MessageBubble({ role, showUserAvatar, profileIconSrc, children }) {
+function MessageBubble({ role, showUserAvatar, profileIconSrc, rich = false, children }) {
   const isUser = role === "user";
 
   if (isUser && showUserAvatar) {
@@ -65,10 +172,18 @@ function MessageBubble({ role, showUserAvatar, profileIconSrc, children }) {
   }
 
   if (!isUser && profileIconSrc) {
-    return <BotBubble profileIconSrc={profileIconSrc}>{children}</BotBubble>;
+    return (
+      <BotBubble profileIconSrc={profileIconSrc} rich={rich}>
+        {children}
+      </BotBubble>
+    );
   }
 
-  return <div className={`cw-msg ${isUser ? "cw-user" : "cw-bot"}`}>{children}</div>;
+  return (
+    <div className={`cw-msg ${isUser ? "cw-user" : "cw-bot"} ${!isUser && rich ? "cw-msg--rich" : ""}`.trim()}>
+      {children}
+    </div>
+  );
 }
 
 export default function ChatWidget({
@@ -171,16 +286,20 @@ export default function ChatWidget({
               </div>
             )}
 
-            {messages.map((m, i) => (
-              <MessageBubble
-                key={i}
-                role={m.role}
-                showUserAvatar={showUserAvatar && embedded}
-                profileIconSrc={profileIcon}
-              >
-                {renderText(m.text)}
-              </MessageBubble>
-            ))}
+            {messages.map((m, i) => {
+              const richBot = m.role === "bot" && messageHasTable(m.text);
+              return (
+                <MessageBubble
+                  key={i}
+                  role={m.role}
+                  showUserAvatar={showUserAvatar && embedded}
+                  profileIconSrc={profileIcon}
+                  rich={richBot}
+                >
+                  {m.role === "bot" ? renderMessageContent(m.text) : renderText(m.text)}
+                </MessageBubble>
+              );
+            })}
 
             {typing && (
               <BotBubble profileIconSrc={profileIcon} className="cw-typing">

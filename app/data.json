@@ -109,12 +109,13 @@
             "demo": {
                 "greeting": "Hi, I'm MyDeliveryMate. Ask me about a shipment, a delivery window, or an order in KPoD.",
                 "starters": [
-                    "What is KPoD?",
-                    "What is MyDeliveryMate?",
-                    "What can the agent do?",
-                    "Which ERPs does KPoD integrate with?",
-                    "How much does KPoD cost?",
-                    "Book a demo"
+                    "What's our delivery success rate this month compared to last month?",
+                    "Give me a summary of this week deliveries.",
+                    "Where should we focus to improve efficiency?",
+                    "What orders are pending dispatch right now?",
+                    "Show me the current workload for driver Karen",
+                    "Is the delivery load properly balanced between the drivers?",
+                    "Which orders are urgent?"
                 ],
                 "sampleData": "Orders: SO-10482 (Al Noor Trading, 12 cartons) — Out for delivery, driver Hamza, ETA today 14:30, last scan Jebel Ali hub 09:12. SO-10495 (Gulf Retail Co, 3 pallets) — Delivered yesterday 16:05, POD signed by R. Menon. SO-10517 (Crescent Pharma, 40 cartons) — Scheduled Thursday 10:00–12:00, awaiting dispatch. SO-10520 (Desert Foods, 8 pallets) — Delayed, vehicle breakdown, new ETA tomorrow 11:00. SO-10533 (Blue Bay Hotels, 15 cartons) — Failed delivery attempt, recipient unavailable, retry pending."
             }
