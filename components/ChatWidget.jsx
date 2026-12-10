@@ -196,6 +196,7 @@ export default function ChatWidget({
   agentIconSrc: profileIconSrc,
   maxUserMessages,
   queryLimitReply = chatData.queryLimitReply,
+  resolveReply = getReply,
   className = "",
 }) {
   const profileIcon = profileIconSrc;
@@ -233,7 +234,7 @@ export default function ChatWidget({
     setTyping(true);
 
     setTimeout(() => {
-      const reply = atQueryLimit ? queryLimitReply : getReply(question);
+      const reply = atQueryLimit ? queryLimitReply : resolveReply(question);
       setMessages((prev) => [...prev, { role: "bot", text: reply }]);
       setTyping(false);
     }, TYPING_DELAY_MS);
@@ -247,7 +248,7 @@ export default function ChatWidget({
     >
       {panelOpen && (
         <section
-          className="cw-panel"
+          className={`cw-panel${embedded ? " cw-panel--embedded" : ""}`}
           aria-label={embedded ? `Chat with ${title}` : "Chat about KPoD"}
         >
           <header className="cw-header">
@@ -263,7 +264,9 @@ export default function ChatWidget({
                 {subtitle ? <p className="cw-header-sub">{subtitle}</p> : null}
               </div>
             </div>
-            {!embedded && (
+            {embedded ? (
+              <span className="cw-sandbox-badge">Sandbox</span>
+            ) : (
               <button type="button" className="cw-close" onClick={() => setOpen(false)} aria-label="Close chat">
                 ✕
               </button>
@@ -343,6 +346,28 @@ export default function ChatWidget({
               </button>
             )}
           </div>
+
+          {embedded && (
+            <footer className="cw-embedded-footer">
+              <p className="cw-footer-mistakes">
+                AI agents may make mistakes. Verify important information in the relevant application.
+              </p>
+              <hr className="cw-footer-rule" />
+              <p className="cw-footer-sandbox">
+                <img
+                  src="/info-icon.png"
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="cw-footer-sandbox-icon"
+                />
+                <span>
+                  This demo uses sample data in a sandbox environment and is not connected to live customer
+                  systems.
+                </span>
+              </p>
+            </footer>
+          )}
         </section>
       )}
 

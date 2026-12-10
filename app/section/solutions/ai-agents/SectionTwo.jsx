@@ -1,8 +1,12 @@
 import { Fragment } from "react";
+import { ArrowRight } from "lucide-react";
 import Section from "../../../components/Section";
 import TryAgentBanner from "../../../components/TryAgentBanner";
 import { ArrowLink } from "../../../components/ArrowLink";
 import { agents } from "../../../data.json";
+
+const agentActionBtnClass =
+    "inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm";
 
 const faqs = [
     {
@@ -64,39 +68,42 @@ export default function SectionTwo() {
                                     >
                                         {agent.name}
                                     </h2>
+                                    <p className="mt-4 text-sm leading-relaxed">
+                                        <span className="text-[#00000059]">Works with:</span>{" "}
+                                        <span className="text-[#111111]">{agent.fullname || agent.worksWith}</span>
+                                    </p>
                                 </div>
                                 <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
                                     <p className="text-base leading-relaxed text-[#00000080] lg:pt-6">{agent.summary}</p>
                                 </div>
                                 <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
-                                    <p className="inline-flex max-w-full items-center gap-2 overflow-x-auto whitespace-nowrap rounded-full border border-[#00000026] px-4 py-2 text-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                                        <span className="shrink-0 text-[#00000059]">Works with:</span>
-                                        {agent.websitelink ? (
-                                            <a
-                                                href={agent.websitelink}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="text-[#111111] underline-offset-2 hover:underline"
-                                            >
-                                                {agent.fullname || agent.worksWith}
-                                            </a>
-                                        ) : (
-                                            <span className="text-[#111111]">{agent.fullname || agent.worksWith}</span>
-                                        )}
-                                    </p>
+                                    {agent.websitelink ? (
+                                        <a
+                                            href={agent.websitelink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className={`group ${agentActionBtnClass} bg-[#111111] text-white transition-colors hover:bg-[#111111]/90`}
+                                        >
+                                            Visit Website
+                                            <ArrowRight
+                                                className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                                                aria-hidden="true"
+                                            />
+                                        </a>
+                                    ) : null}
                                 </div>
                                 <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-end">
                                     <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
                                         <ArrowLink
                                             href={`/solutions/ai-agents/${agent.slug}`}
                                             variant="outline"
-                                            className="h-auto min-h-10 px-5 py-2 text-sm"
+                                            className={agentActionBtnClass}
                                         >
                                             {`Learn more`}
                                         </ArrowLink>
                                         <ArrowLink
                                             href={`/solutions/try-an-agent?agent=${agent.slug}`}
-                                            className="h-auto min-h-10 px-5 py-2 text-sm"
+                                            className={agentActionBtnClass}
                                         >
                                             {`Try ${agent.name}`}
                                         </ArrowLink>

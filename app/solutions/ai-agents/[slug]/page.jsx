@@ -68,6 +68,7 @@ export default async function AiAgentPage({ params }) {
             <SectionFive agent={agent} />
             <SectionFour agent={agent} tryHref={tryHref} />
             <FooterCTA
+                className="pt-16 lg:pt-24"
                 whiteTitle={`Want this running with your `}
                 greyTitle={`${agent.worksWithShort} environment.`}
                 description={`${agent.name} is one example of what KAISPE builds through ${service.name} — custom solutions designed, developed, and deployed for the systems you already run.`}

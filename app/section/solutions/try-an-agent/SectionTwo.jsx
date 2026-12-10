@@ -1,12 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, Suspense, useRef, useEffect } from "react";
 import { cn } from "../../../../lib/utils";
 import { agents } from "../../../data.json";
-import { ArrowUp } from "lucide-react";
+import { getReply } from "@/lib/getReply";
 import ChatWidget from "../../../../components/ChatWidget";
 
 const demoAgents = (() => {
@@ -26,6 +25,16 @@ const demoAgents = (() => {
     reordered[2] = first;
     return reordered;
 })();
+
+function agentChatIcon(agent) {
+    if (agent.slug === "mydeliverymate") return "/mydeliverymate-chat-icon.svg";
+    return agent.icon;
+}
+
+function previewAgentReply(agent) {
+    return () =>
+        `This sandbox preview shows how ${agent.name} works on sample data. For a full interactive demo of this agent, contact KAISPE or explore the agent details page.`;
+}
 
 export function AgentVideo({ src }) {
     const videoRef = useRef(null);
@@ -79,84 +88,6 @@ export function AgentVideo({ src }) {
     );
 }
 
-export function AgentChat({ agent }) {
-    return (
-        <div className="flex flex-col h-[640px] rounded-2xl border border-foreground/15 bg-background overflow-hidden">
-            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-foreground/10">
-                <div className="flex items-center gap-3 min-w-0">
-                    <span className="relative flex w-2.5 h-2.5" aria-hidden="true">
-                        <span className="absolute inset-0 rounded-full bg-green-600 animate-ping opacity-50" />
-                        <span className="relative w-2.5 h-2.5 rounded-full bg-green-600" />
-                    </span>
-                    <div className="min-w-0">
-                        <p className="font-medium truncate">{agent.name}</p>
-                        <p className="text-xs text-[#00000059] truncate">Sandbox · {agent.fullname || agent.worksWith}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div
-              data-lenis-prevent
-              className="flex-1 overflow-y-auto px-6 py-6 flex flex-col gap-4"
-              aria-hidden="true"
-            >
-                <Bubble role="assistant" className="text-[#00000080]">{agent.demo.greeting}</Bubble>
-
-                <div className="mt-auto flex flex-col gap-2">
-                    <p className="text-xs font-mono text-[#00000059]">Try asking</p>
-                    <div className="flex flex-wrap gap-2">
-                        {agent.demo.starters.map((s) => (
-                            <span
-                                key={s}
-                                className="text-left text-sm rounded-full border border-[#00000006] px-4 py-2 bg-[#0000000D]"
-                            >
-                                {s}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            <div className="flex items-end gap-2 p-4 border-t border-foreground/10">
-                <label htmlFor="agent-input" className="sr-only">
-                    {`Message ${agent.name}`}
-                </label>
-                <textarea
-                    id="agent-input"
-                    rows={1}
-                    readOnly
-                    tabIndex={-1}
-                    placeholder={`Ask ${agent.name}…`}
-                    className="flex-1 resize-none bg-[#0000000D] rounded-xl px-4 py-3 text-sm outline-none max-h-32 cursor-default"
-                />
-                <button
-                    type="button"
-                    disabled
-                    className="shrink-0 w-11 h-11 rounded-full bg-[#111111] text-[#FFFFFF] flex items-center justify-center opacity-30"
-                    aria-label="Send message"
-                    tabIndex={-1}
-                >
-                    <ArrowUp className="w-4 h-4" aria-hidden="true" />
-                </button>
-            </div>
-        </div>
-    );
-}
-
-function Bubble({ role, children }) {
-    const isUser = role === "user";
-    return (
-        <div
-            className={cn(
-                "max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap",
-                isUser ? "self-end bg-[#111111] text-[#FFFFFF]" : "self-start bg-[#0000000D]",
-            )}
-        >
-            {children}
-        </div>
-    );
-}
-
 function resolveSlugFromParam(agentParam, agents) {
     if (agentParam && agents.some((a) => a.slug === agentParam)) return agentParam;
     return agents[0].slug;
@@ -174,6 +105,7 @@ export function AgentDemo({ agents }) {
 
     const agent = agents.find((a) => a.slug === slug) ?? agents[0];
     const demoVideo = agent.demo?.video;
+    const interactiveDemo = agent.slug === "mydeliverymate";
 
     const select = (next) => {
         setSlug(next);
@@ -214,50 +146,20 @@ export function AgentDemo({ agents }) {
             <div className="lg:col-span-8">
                 {demoVideo ? (
                     <AgentVideo key={demoVideo} src={demoVideo} />
-                ) : agent.slug === "mydeliverymate" ? (
-                    <>
-                        <ChatWidget
-                            key={agent.slug}
-                            variant="embedded"
-                            title={agent.name}
-                            subtitle={`Sandbox · ${agent.fullname || agent.worksWith}`}
-                            greeting={agent.demo.greeting}
-                            quickQuestions={agent.demo.starters}
-                            showUserAvatar
-                            agentIconSrc="/mydeliverymate-chat-icon.svg"
-                            maxUserMessages={3}
-                        />
-                        <p className="mt-4 flex items-start gap-2.5 text-base text-[#00000080]">
-                            <Image
-                                src="/info-icon.png"
-                                alt=""
-                                width={20}
-                                height={20}
-                                className="mt-0.5 size-5 shrink-0"
-                                aria-hidden="true"
-                            />
-                            <span>
-                                Demo runs on sample data in a sandboxed environment and is not connected to live customer systems.
-                            </span>
-                        </p>
-                    </>
                 ) : (
-                    <>
-                        <AgentChat key={agent.slug} agent={agent} />
-                        <p className="mt-4 flex items-start gap-2.5 text-base text-[#00000080]">
-                            <Image
-                                src="/info-icon.png"
-                                alt=""
-                                width={20}
-                                height={20}
-                                className="mt-0.5 size-5 shrink-0"
-                                aria-hidden="true"
-                            />
-                            <span>
-                                Demo runs on sample data in a sandboxed environment and is not connected to live customer systems.
-                            </span>
-                        </p>
-                    </>
+                    <ChatWidget
+                        key={agent.slug}
+                        variant="embedded"
+                        className="cw-root--transparent"
+                        title={agent.name}
+                        subtitle={agent.fullname || agent.worksWith}
+                        greeting={agent.demo.greeting}
+                        quickQuestions={agent.demo.starters}
+                        showUserAvatar
+                        agentIconSrc={agentChatIcon(agent)}
+                        maxUserMessages={interactiveDemo ? 3 : undefined}
+                        resolveReply={interactiveDemo ? getReply : previewAgentReply(agent)}
+                    />
                 )}
             </div>
         </div>

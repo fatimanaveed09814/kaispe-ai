@@ -109,9 +109,6 @@
             "demo": {
                 "greeting": "Hi, I'm MyDeliveryMate. Ask me about a shipment, a delivery window, or an order in KPoD.",
                 "starters": [
-                    "What's our delivery success rate this month compared to last month?",
-                    "Give me a summary of this week deliveries.",
-                    "Where should we focus to improve efficiency?",
                     "What orders are pending dispatch right now?",
                     "Show me the current workload for driver Karen",
                     "Is the delivery load properly balanced between the drivers?",
