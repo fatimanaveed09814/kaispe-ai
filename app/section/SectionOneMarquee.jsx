@@ -4,8 +4,8 @@ const agents = [
     { slug: "myprocurebot", name: "MyProcureBot", function: "Procurement" },
     { slug: "hayan", name: "Hayan", function: "Care Services" },
     { slug: "kspquotenexus", name: "KSPQuoteNexus", function: "Sales Quoting" },
-    { slug: "airesearchpubguard", name: "AIResearchPubGuard", function: "Secure Research" },
-    { slug: "myinventorysearch", name: "MyInventorySearch", function: "Inventory Search" },
+    { slug: "pubsearchai", name: "PubSearchAI", function: "Secure Research" },
+    { slug: "aiitemsearch", name: "AIItemSearch", function: "Inventory Search" },
 ];
 
 export default function SectionOneMarquee() {

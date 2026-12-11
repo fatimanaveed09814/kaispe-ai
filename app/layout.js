@@ -1,8 +1,10 @@
 import { Suspense } from "react";
+import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
 import SiteHeader from "./section/Header";
 import SmoothScroll from "@/components/SmoothScroll";
+import ScrollToTop from "@/components/ScrollToTop";
 import favIcon from "../public/fav-icon.png";
 
 const manrope = localFont({
@@ -48,10 +50,53 @@ export default function RootLayout({ children }) {
     >
       
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-      <Suspense fallback={null}>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-J6JZJL5RCD"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-J6JZJL5RCD');
+          `}
+        </Script>
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-J3D20P6HTM"
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtag-init-GJ3D20P6HTM"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-J3D20P6HTM');
+            `,
+          }}
+          strategy="afterInteractive"
+        />
+        <Script
+          id="gtag-conversion"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('event', 'conversion', {'send_to': 'AW-809046545/6ZOuCM3BnoIYEJGk5IED'});
+            `,
+          }}
+        />
+        <Suspense fallback={null}>
         <SiteHeader />
       </Suspense>
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          {children}
+          <ScrollToTop />
+        </SmoothScroll>
       </body>
     </html>
   );

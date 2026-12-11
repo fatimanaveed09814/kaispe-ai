@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Section from "../../../components/Section";
 import TryAgentBanner from "../../../components/TryAgentBanner";
 import { ArrowLink } from "../../../components/ArrowLink";
-import { agents } from "../../../data.json";
+import { agents } from "../../../site-data";
 
 const agentActionBtnClass =
     "inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm";
@@ -77,14 +77,14 @@ export default function SectionTwo() {
                                     <p className="text-base leading-relaxed text-[#00000080] lg:pt-6">{agent.summary}</p>
                                 </div>
                                 <div className="lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-end">
-                                    {agent.websitelink ? (
+                                    {agent.buttonName && agent.websitelink ? (
                                         <a
                                             href={agent.websitelink}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className={`group ${agentActionBtnClass} bg-[#111111] text-white transition-colors hover:bg-[#111111]/90`}
                                         >
-                                            Visit Website
+                                            {`Visit ${agent.buttonName}`}
                                             <ArrowRight
                                                 className="h-4 w-4 transition-transform group-hover:translate-x-1"
                                                 aria-hidden="true"

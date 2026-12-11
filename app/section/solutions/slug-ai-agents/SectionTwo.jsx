@@ -25,7 +25,7 @@ export default function SectionTwo({ agent }) {
                         rel="noopener noreferrer"
                         className={`${visitWebsiteBtnClass} w-fit`}
                     >
-                        Visit Website
+                        Visit {agent.buttonName}
                         <ArrowRight
                             className="h-4 w-4 transition-transform group-hover:translate-x-1"
                             aria-hidden="true"

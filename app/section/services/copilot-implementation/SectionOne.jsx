@@ -1,6 +1,6 @@
 import PageHero from "../../../components/PageHero";
 import { ArrowLink } from "../../../components/ArrowLink";
-import { agents } from "../../../data.json";
+import { agents } from "../../../site-data";
 
 export default function SectionOne() {
     const example =

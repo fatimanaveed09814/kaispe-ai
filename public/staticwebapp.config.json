@@ -1,0 +1,21 @@
+{
+  "navigationFallback": {
+    "rewrite": "/404.html",
+    "exclude": [
+      "/_next/*",
+      "/*.{css,js,png,jpg,jpeg,gif,svg,ico,woff,woff2,webp,txt,json}"
+    ]
+  },
+  "routes": [
+    {
+      "route": "/contact",
+      "redirect": "/contact-us",
+      "statusCode": 301
+    },
+    {
+      "route": "/resources/*",
+      "redirect": "/insights/*",
+      "statusCode": 301
+    }
+  ]
+}

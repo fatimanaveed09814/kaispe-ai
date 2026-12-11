@@ -1,6 +1,6 @@
 import Section from "../../../components/Section";
 import { ArrowLink } from "../../../components/ArrowLink";
-import { agents } from "../../../data.json";
+import { agents } from "../../../site-data";
 
 export default function SectionThree() {
     const example =

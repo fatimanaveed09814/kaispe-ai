@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { services } from "../../data.json";
+import { services } from "../../site-data";
 
 const stageFor = {
     "ai-readiness-assessment": "Assess",

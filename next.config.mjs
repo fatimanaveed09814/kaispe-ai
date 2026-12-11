@@ -1,7 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  output: "export",
+  trailingSlash: true,
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -13,8 +15,6 @@ const nextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -29,12 +29,6 @@ const nextConfig = {
     "breach-tamale-spiritual.ngrok-free.dev",
     "*.ngrok-free.dev",
   ],
-  async redirects() {
-    return [
-      { source: "/contact", destination: "/contact-us", permanent: true },
-      { source: "/resources/:path*", destination: "/insights/:path*", permanent: true },
-    ];
-  },
 };
 
 export default nextConfig;

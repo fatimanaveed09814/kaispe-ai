@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState, Suspense, useRef, useEffect } from "react";
 import { cn } from "../../../../lib/utils";
-import { agents } from "../../../data.json";
-import { getReply } from "@/lib/getReply";
+import { agents } from "../../../site-data";
+import { getProcureReply, getQueryLimitReply, getReply } from "@/lib/getReply";
 import ChatWidget from "../../../../components/ChatWidget";
 
 const demoAgents = (() => {
@@ -34,6 +34,12 @@ function agentChatIcon(agent) {
 function previewAgentReply(agent) {
     return () =>
         `This sandbox preview shows how ${agent.name} works on sample data. For a full interactive demo of this agent, contact KAISPE or explore the agent details page.`;
+}
+
+function resolveInteractiveReply(slug) {
+    if (slug === "mydeliverymate") return getReply;
+    if (slug === "myprocurebot") return getProcureReply;
+    return null;
 }
 
 export function AgentVideo({ src }) {
@@ -105,7 +111,7 @@ export function AgentDemo({ agents }) {
 
     const agent = agents.find((a) => a.slug === slug) ?? agents[0];
     const demoVideo = agent.demo?.video;
-    const interactiveDemo = agent.slug === "mydeliverymate";
+    const interactiveReply = resolveInteractiveReply(agent.slug);
 
     const select = (next) => {
         setSlug(next);
@@ -157,8 +163,9 @@ export function AgentDemo({ agents }) {
                         quickQuestions={agent.demo.starters}
                         showUserAvatar
                         agentIconSrc={agentChatIcon(agent)}
-                        maxUserMessages={interactiveDemo ? 3 : undefined}
-                        resolveReply={interactiveDemo ? getReply : previewAgentReply(agent)}
+                        maxUserMessages={interactiveReply ? 3 : undefined}
+                        queryLimitReply={getQueryLimitReply(agent.slug)}
+                        resolveReply={interactiveReply ?? previewAgentReply(agent)}
                     />
                 )}
             </div>

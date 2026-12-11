@@ -64,6 +64,7 @@
         {
             "icon": "/section-five-icon-one.svg",
             "websitelink": "https://kpod.kaispe.com/",
+            "buttonName": "KPoD",
             "slug": "mydeliverymate",
             "name": "MyDeliveryMate",
             "function": "Delivery Management",
@@ -120,6 +121,7 @@
         {
             "icon": "/section-five-icon-two.svg",
             "slug": "myapagent",
+            "buttonName": "AutoAPX",
             "name": "MyAPAgent",
             "websitelink": "https://autoapx.kaispe.com/",
             "function": "Accounts Payable",
@@ -173,9 +175,10 @@
             }
         },
         {
-            "icon": "/section-five-icon-three.svg",
+            "icon": "/section-five-icon-four.svg",
             "slug": "myprocurebot",
             "name": "MyProcureBot",
+            "buttonName": "Vendor Portal",
             "function": "Procurement",
             "websitelink": "https://vp.kaispe.com/",
             "fullname": "Self-Service Vendor Portal",
@@ -218,20 +221,21 @@
             ],
             "service": "ai-agent-implementation",
             "demo": {
-                "video": "/myprocurebot-video.mp4",
-                "greeting": "Hi, I'm MyProcureBot. Ask me about purchase orders, RFQs, or vendor onboarding in Vendor Portal.",
+                "greeting": "Hi, I'm MyProcureBot. Ask me about quotations, RFQs, purchase orders, or invoice payments in Vendor Portal.",
                 "starters": [
-                    "What's the status of PO-4471?",
-                    "Which RFQs are still open?",
-                    "What documents does a new vendor need?"
+                    "Show me how many submitted quotation are completed.",
+                    "Show me the RFQ's available to me.",
+                    "What is the last date of the latest PO I have received?",
+                    "What is the payment status of my invoices?"
                 ],
                 "sampleData": "Purchase orders: PO-4471 (Falcon Logistics, packaging materials, AED 23,600) — Confirmed by vendor, partial delivery received (90 of 100 units). PO-4488 (Zenith IT, 20 laptops) — Awaiting vendor acknowledgement, sent 3 days ago. PO-4502 (Metro Office, stationery) — Closed. RFQs: RFQ-221 (Warehouse racking) — 2 of 4 suppliers responded, closes Monday. RFQ-224 (Cleaning services annual) — Open, no responses yet. Vendor onboarding requires: trade license, VAT certificate, bank letter, signed code of conduct."
             }
         },
         {
-            "icon": "/section-five-icon-four.svg",
+            "icon": "/section-five-icon-three.svg",
             "slug": "hayan",
             "name": "Hayan",
+            "buttonName": "KAISPECare",
             "function": "Care Services",
             "websitelink": "https://www.kaispecare.com/",
             "fullname": "AI-Powered Healthcare Solution Built for Outpatient Clinics",
@@ -287,6 +291,7 @@
             "icon": "/section-five-icon-five.svg",
             "slug": "kspquotenexus",
             "name": "KSPQuoteNexus",
+            "buttonName": "Microsoft Dynamics 365",
             "function": "Sales Quoting",
             "websitelink": "https://www.kaispe.com/solutions/microsoft-dynamics-365-supply-chain/",
             "headline": "AI-Powered Sales Quoting for Dynamics 365",
@@ -346,16 +351,16 @@
         {
             "icon": "/section-five-icon-six.svg",
             "slug": "airesearchpubguard",
-            "name": "AIResearchPubGuard",
+            "name": "PubSearchAI",
             "function": "Secure Research",
             "headline": "AI-Assisted Research for Copyrighted Publications",
             "worksWith": "Microsoft SharePoint Document Library",
             "worksWithShort": "Microsoft SharePoint",
-            "summary": "AIResearchPubGuard gives staff and authorized volunteers a secure way to interact with copyrighted engineering publications — enabling AI-assisted research without compromising publisher licensing terms or data security. Built entirely on Microsoft's secure AI infrastructure, it's designed for organizations that need AI-powered research capability without the compliance risk.",
-            "metaTitle": "AIResearchPubGuard — AI Agent for Secure Research | KAISPE",
-            "metaDescription": "AIResearchPubGuard is an AI agent for SharePoint that enables AI-assisted research on copyrighted publications while respecting licensing terms and data security.",
+            "summary": "PubSearchAI gives staff and authorized volunteers a secure way to interact with copyrighted engineering publications — enabling AI-assisted research without compromising publisher licensing terms or data security. Built entirely on Microsoft's secure AI infrastructure, it's designed for organizations that need AI-powered research capability without the compliance risk.",
+            "metaTitle": "PubSearchAI — AI Agent for Secure Research | KAISPE",
+            "metaDescription": "PubSearchAI is an AI agent for SharePoint that enables AI-assisted research on copyrighted publications while respecting licensing terms and data security.",
             "whatItDoes": [
-                "AIResearchPubGuard is a task-specific AI agent that works over a Microsoft SharePoint Document Library of licensed engineering publications. Authorized staff and volunteers ask research questions and receive answers grounded in the library, with references to the source documents.",
+                "PubSearchAI is a task-specific AI agent that works over a Microsoft SharePoint Document Library of licensed engineering publications. Authorized staff and volunteers ask research questions and receive answers grounded in the library, with references to the source documents.",
                 "Because it is built entirely on Microsoft's secure AI infrastructure, content stays within the organization's tenant and access follows existing SharePoint permissions."
             ],
             "problemIntro": "Research on licensed publications is hard to scale because:",
@@ -365,7 +370,7 @@
                 "Access needs to be limited to authorized staff and volunteers",
                 "Answers must be traceable back to their source"
             ],
-            "problemOutro": "AIResearchPubGuard enables AI-assisted research while keeping licensed content governed and secure.",
+            "problemOutro": "PubSearchAI enables AI-assisted research while keeping licensed content governed and secure.",
             "builtInto": "Microsoft SharePoint Document Library, on Microsoft's secure AI infrastructure",
             "capabilities": [
                 {
@@ -387,7 +392,7 @@
             ],
             "service": "ai-agent-implementation",
             "demo": {
-                "greeting": "Hi, I'm AIResearchPubGuard. Ask a research question and I'll answer from the licensed engineering library with source references.",
+                "greeting": "Hi, I'm PubSearchAI. Ask a research question and I'll answer from the licensed engineering library with source references.",
                 "starters": [
                     "What are the recommended inspection intervals for pressure vessels?",
                     "Summarize guidance on corrosion allowance",
@@ -399,16 +404,16 @@
         {
             "icon": "/section-five-icon-seven.svg",
             "slug": "myinventorysearch",
-            "name": "MyInventorySearch",
+            "name": "AIItemSearch",
             "function": "Inventory Search",
             "headline": "AI-Powered Conversational Inventory Search",
             "worksWith": "Any inventory management system or ERP",
             "worksWithShort": "Any inventory system or ERP",
-            "summary": "MyInventorySearch gives warehouse and operations teams a fast, conversational way to search thousands and thousands of inventory items — checking stock levels, locations, and item details without navigating multiple screens or reports.",
-            "metaTitle": "MyInventorySearch — AI Agent for Inventory Search | KAISPE",
-            "metaDescription": "MyInventorySearch is an AI agent for any inventory system or ERP that lets teams search stock levels, locations, and item details conversationally.",
+            "summary": "AIItemSearch gives warehouse and operations teams a fast, conversational way to search thousands and thousands of inventory items — checking stock levels, locations, and item details without navigating multiple screens or reports.",
+            "metaTitle": "AIItemSearch — AI Agent for Inventory Search | KAISPE",
+            "metaDescription": "AIItemSearch is an AI agent for any inventory system or ERP that lets teams search stock levels, locations, and item details conversationally.",
             "whatItDoes": [
-                "MyInventorySearch is a task-specific AI agent that connects to your inventory management system or ERP. Warehouse and operations teams describe the item they need and get stock levels, locations, and item details instantly.",
+                "AIItemSearch is a task-specific AI agent that connects to your inventory management system or ERP. Warehouse and operations teams describe the item they need and get stock levels, locations, and item details instantly.",
                 "It is designed for large catalogs where the right item is hard to find by code or exact name alone."
             ],
             "problemIntro": "Finding inventory information usually means:",
@@ -418,7 +423,7 @@
                 "Walking the warehouse to confirm what the system should already know",
                 "Asking a colleague who knows the catalog better"
             ],
-            "problemOutro": "MyInventorySearch replaces those steps with a single conversational search.",
+            "problemOutro": "AIItemSearch replaces those steps with a single conversational search.",
             "builtInto": "Your existing inventory management system or ERP",
             "capabilities": [
                 {
@@ -440,7 +445,7 @@
             ],
             "service": "ai-agent-implementation",
             "demo": {
-                "greeting": "Hi, I'm MyInventorySearch. Describe an item and I'll find stock levels, locations, and details.",
+                "greeting": "Hi, I'm AIItemSearch. Describe an item and I'll find stock levels, locations, and details.",
                 "starters": [
                     "Do we have 20mm stainless fittings in Dubai?",
                     "Where are the 600x600 LED panels stored?",

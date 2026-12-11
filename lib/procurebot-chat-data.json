@@ -1,0 +1,175 @@
+{
+  "agent": {
+    "name": "Vendor Portal",
+    "fullName": "KAISPE Vendor Portal",
+    "aiAgent": "MyProcureBot",
+    "developer": "KAISPE",
+    "description": "KAISPE Vendor Portal is a cloud-based Supplier Relationship Management (SRM) and procurement automation platform. MyProcureBot is its AI procurement assistant.",
+    "industries": ["Manufacturing", "Retail", "Distribution", "Automotive"],
+    "integrations": ["Microsoft Dynamics 365", "SAP", "Oracle", "NetSuite"],
+    "website": "https://vp.kaispe.com/",
+    "contact": {
+      "email": "info@kaispe.com",
+      "phones": ["+1 315 791 4472", "+1 312 800 8664"],
+      "websites": ["vp.kaispe.com", "www.kaispe.com"]
+    }
+  },
+
+  "answers": [
+    {
+      "keywords": ["hi", "hello", "hey", "salam", "assalam", "good morning", "good evening"],
+      "reply": "Hello! I'm MyProcureBot, the KAISPE Vendor Portal assistant. Ask me about quotations, RFQs, purchase orders, invoices, or how the Vendor Portal works."
+    },
+    {
+      "keywords": ["thanks", "thank you", "shukriya"],
+      "reply": "You're welcome! Let me know if you have any other questions about Vendor Portal or MyProcureBot."
+    },
+    {
+      "keywords": [
+        "show me how many submitted quotation are completed",
+        "submitted quotation are completed",
+        "submitted quotations are completed",
+        "how many submitted quotation",
+        "completed quotation",
+        "completed quotations",
+        "quotation completed"
+      ],
+      "reply": "There is 1 completed quotation.\n\n| Field | Details |\n| --- | --- |\n| Quotation ID | 1007 |\n| Status | Completed |\n| RFQ | RFQ-1793196327197 |\n| Description | Testing Agent |\n| Document Date | Oct 28, 2026 |\n| Delivery Date | Nov 08, 2026 |\n| Total Amount | $825.00 (US Dollar) |\n| Payment Term | NET30 |\n| Payment Method | BANK |\n\nLine Items\n\n| # | Item | SKU | Type | Qty | UOM | Currency | Line Amount |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | Laptop | PRD-IT-012 | Item | 5 | PCS | US Dollar | $25.00 |\n| 2 | Office Cleaning Service | SRV-GEN-010 | Service | 8 | KG | US Dollar | $800.00 |"
+    },
+    {
+      "keywords": [
+        "show me the rfq's available to me",
+        "show me the rfqs available to me",
+        "rfq's available",
+        "rfqs available to me",
+        "rfqs available",
+        "available rfq",
+        "available rfqs",
+        "requests for quotation available"
+      ],
+      "reply": "You have 1 Request for Quotation (RFQ) available: RFQ-1793196327197\n\n| Field | Details |\n| --- | --- |\n| RFQ ID | 1007 |\n| Status | Submitted |\n| Description | Testing Agent |\n| Document Date | Oct 28, 2026 |\n| Last Submission Date | Oct 31, 2026 |\n| Delivery Date | Nov 08, 2026 |\n| Total Amount | $825.00 (US Dollar) |\n| Payment Term | NET30 |\n| Payment Method | BANK |\n\nLine Items\n\n| # | Item | SKU | Type | Qty | UOM | Currency | Line Amount |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 1 | Laptop | PRD-IT-012 | Item | 5 | PCS | US Dollar | $25.00 |\n| 2 | Office Cleaning Service | SRV-GEN-010 | Service | 8 | KG | US Dollar | $800.00 |"
+    },
+    {
+      "keywords": [
+        "what is the last date of the latest po i have received",
+        "last date of the latest po",
+        "latest po i have received",
+        "latest purchase order",
+        "last date of the latest purchase order",
+        "latest po"
+      ],
+      "reply": "Your latest Purchase Order is PO: 1021, ordered on Nov 28, 2026. Here are the key dates:\n\n| Date Type | Date |\n| --- | --- |\n| Order Date | Nov 28, 2026 |\n| Requested Delivery Date | Dec 08, 2026 |"
+    },
+    {
+      "keywords": [
+        "what is the payment status of my invoices",
+        "payment status of my invoices",
+        "payment status of invoices",
+        "invoice payment status",
+        "status of my invoices",
+        "my invoices"
+      ],
+      "reply": "Here is the payment status of all your 4 invoices.\n\n| Invoice # | Invoice Date | Total Amount | Currency | Payment Status |\n| --- | --- | --- | --- | --- |\n| INV-0987 | Nov 05, 2026 | 260.00 | US Dollar | Unpaid |\n| INV-35324 | Nov 05, 2026 | 10.00 | UAE Dirham | Unpaid |\n| INV-674 | Oct 29, 2026 | 700.00 | UAE Dirham | Unpaid |\n| INV-2356 | Oct 27, 2026 | 227.32 | US Dollar | Unpaid |\n\nAll 4 invoices currently have a payment status of Unpaid."
+    },
+    {
+      "keywords": [
+        "what is vendor portal",
+        "what is the vendor portal",
+        "about vendor portal",
+        "what does vendor portal do",
+        "tell me about vendor portal",
+        "what is this",
+        "tell me about",
+        "general info",
+        "about the portal"
+      ],
+      "reply": "https://vp.kaispe.com/ is the official product website for KAISPE Vendor Portal, a cloud-based Supplier Relationship Management (SRM) and procurement automation platform developed by KAISPE.\n\nWhile KPoD handles outbound customer deliveries, the Vendor Portal focuses on inbound supply chain operations — helping organizations replace manual emails and spreadsheets with a centralized, self-service portal to collaborate with their suppliers."
+    },
+    {
+      "keywords": [
+        "myprocurebot",
+        "procurebot",
+        "ai agent",
+        "ai assistant",
+        "what is myprocurebot",
+        "copilot",
+        "procurement assistant"
+      ],
+      "reply": "MyProcureBot is the AI Procurement Assistant inside KAISPE Vendor Portal. It is a Microsoft Copilot Studio chatbot that answers supplier and buyer questions, checks pending RFQs, and guides users through portal workflows in natural language."
+    },
+    {
+      "keywords": ["feature", "features", "capabilities", "what can it do", "what can i do", "core features"],
+      "reply": "KAISPE Vendor Portal core capabilities:\n\n• Self-service vendor onboarding and compliance — suppliers register, set up profiles, and upload quality, tax, and compliance documents for review.\n• RFQs and quotation comparison — buyers issue RFQs and compare bids side by side, with multi-currency quotes converted into one base currency.\n• Procure-to-pay automation — purchase orders, contracts, e-invoicing, and online payment tracking in one interface.\n• MyProcureBot — an AI assistant for supplier and buyer questions and portal workflows.\n• ERP and multi-entity support — syncs with Microsoft Dynamics 365, SAP, Oracle, and NetSuite, and supports multiple legal entities, sites, and warehouses."
+    },
+    {
+      "keywords": [
+        "onboarding",
+        "compliance",
+        "register",
+        "registration",
+        "vendor profile",
+        "certificates",
+        "tax details",
+        "what documents"
+      ],
+      "reply": "Suppliers can register on Vendor Portal, set up their profile, and upload quality control certificates, tax details, and compliance documents. An admin reviews and approves those documents before the supplier is active."
+    },
+    {
+      "keywords": [
+        "procure to pay",
+        "procure-to-pay",
+        "purchase order creation",
+        "contract",
+        "e-invoicing",
+        "e invoicing",
+        "payment tracking"
+      ],
+      "reply": "Vendor Portal streamlines procure-to-pay in one interface: purchase order creation, contract management, e-invoicing, and online payment tracking."
+    },
+    {
+      "keywords": ["what is an rfq", "what is rfq", "request for quotation", "quotation comparison", "compare bids", "multi-currency", "multi currency"],
+      "reply": "Buyers issue Requests for Quotation (RFQs) and compare vendor bids side by side. Vendor Portal converts multi-currency quotes into a single base currency so the comparison is consistent."
+    },
+    {
+      "keywords": ["erp", "dynamics", "sap", "oracle", "netsuite", "integration", "integrations", "integrate", "multi-entity", "multi entity", "warehouse"],
+      "reply": "Vendor Portal syncs with Microsoft Dynamics 365, SAP, Oracle, and NetSuite. It also supports multiple independent legal entities, sites, and warehouses."
+    },
+    {
+      "keywords": ["industry", "industries", "who is it for", "manufacturing", "retail", "automotive", "use case", "use cases"],
+      "reply": "Vendor Portal covers industry use cases in manufacturing, retail, distribution, and automotive, along with core procurement capabilities and ERP integration options."
+    },
+    {
+      "keywords": ["website", "what can i do on the website", "explore solutions", "marketplace", "microsoft marketplace", "get started"],
+      "reply": "On https://vp.kaispe.com/ you can explore industry solutions, review ERP integration options, browse API documentation and video tutorials, sign up for a free starter plan, request a demo, or access the solution on the Microsoft Marketplace."
+    },
+    {
+      "keywords": ["documentation", "docs", "guide", "guides", "tutorial", "tutorials", "faq", "support", "manual", "api"],
+      "reply": "Technical API documentation and step-by-step video guides for setup, approval workflows, and vendor ratings are available on https://vp.kaispe.com/"
+    },
+    {
+      "keywords": ["price", "pricing", "cost", "how much", "plan", "plans", "subscription", "free starter", "starter plan"],
+      "reply": "You can sign up for a free starter plan on https://vp.kaispe.com/. For a tailored quote, email info@kaispe.com or call +1 315 791 4472."
+    },
+    {
+      "keywords": ["demo", "book a demo", "walkthrough", "presentation", "request a demo"],
+      "reply": "You can request a product demo on https://vp.kaispe.com/"
+    },
+    {
+      "keywords": ["login", "log in", "sign in", "portal", "sign up", "signup"],
+      "reply": "KAISPE Vendor Portal is at https://vp.kaispe.com/. You can sign up for a free starter plan or sign in from that site."
+    },
+    {
+      "keywords": ["contact", "email", "phone", "call", "reach", "talk to someone", "sales"],
+      "reply": "You can email info@kaispe.com or call +1 315 791 4472 or +1 312 800 8664. Vendor Portal: https://vp.kaispe.com/ — KAISPE: www.kaispe.com."
+    }
+  ],
+
+  "offTopic": {
+    "keywords": ["weather", "football", "cricket", "news", "joke", "movie", "politics", "bitcoin", "song", "recipe"],
+    "reply": "I can only answer questions about KAISPE Vendor Portal and MyProcureBot."
+  },
+
+  "defaultReply": "I don't have that information. Please contact us at info@kaispe.com or visit https://vp.kaispe.com/ for more details.",
+
+  "queryLimitReply": "You've reached your query limit. To request a demo, email us at info@kaispe.com."
+}

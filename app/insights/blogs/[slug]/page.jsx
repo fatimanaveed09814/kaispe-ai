@@ -5,20 +5,25 @@ import Header from "../../../section/Header";
 import Footer from "../../../section/Footer";
 import { Eyebrow } from "../../../components/Eyebrow";
 import { ArrowLink } from "../../../components/ArrowLink";
-import { getBlogPostBySlug, getBlogSlugs } from "@/lib/wordpress-blogs";
+import { getAllBlogSlugs, getBlogPostBySlug } from "@/lib/wordpress-blogs";
 
 export async function generateStaticParams() {
-    return getBlogSlugs();
+    const slugs = await getAllBlogSlugs();
+    return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
-    const { slug } = await params;
-    const post = await getBlogPostBySlug(slug);
-    if (!post) return {};
-    return {
-        title: `${post.title} | KAISPE`,
-        description: post.description,
-    };
+    try {
+        const { slug } = await params;
+        const post = await getBlogPostBySlug(slug);
+        if (!post) return {};
+        return {
+            title: `${post.title} | KAISPE`,
+            description: post.description,
+        };
+    } catch {
+        return {};
+    }
 }
 
 function formatDate(isoDate) {

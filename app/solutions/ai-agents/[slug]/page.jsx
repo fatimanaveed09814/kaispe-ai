@@ -7,7 +7,7 @@ import SectionThree from "../../../section/solutions/slug-ai-agents/SectionThree
 import SectionFour from "../../../section/solutions/slug-ai-agents/SectionFour";
 import SectionFive from "../../../section/solutions/slug-ai-agents/SectionFive";
 import FooterCTA from "../../../section/FooterCTA";
-import { agents } from "../../../data.json";
+import { agents } from "../../../site-data";
 import { notFound } from "next/navigation";
 
 const services = [

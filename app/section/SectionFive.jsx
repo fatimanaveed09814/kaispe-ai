@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Section from "../components/Section";
-import { agents } from "../data.json";
+import { agents } from "../site-data";
 import { ArrowUpRight } from "lucide-react";
 import TryAgentBanner from "../components/TryAgentBanner";
 import Image from "next/image";

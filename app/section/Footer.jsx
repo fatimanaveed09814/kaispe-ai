@@ -4,24 +4,39 @@ import { AnimatedWave } from "../animation/AnimatedWave";
 
 const columns = [
   {
-    title: "Resources",
-    links: [
-      { name: "Blogs", href: "/insights/blogs" },
-      { name: "Videos", href: "/insights/videos" },
-      { name: "Events", href: "/insights/events" },
-      { name: "KAISPE Academy", href: "https://www.kaispe.academy/" },
-      { name: "KAISPE", href: "https://www.kaispe.com/" },
+    key: "resources",
+    sections: [
+      {
+        title: "Resources",
+        links: [
+          { name: "Blogs", href: "/insights/blogs" },
+          { name: "Videos", href: "/insights/videos" },
+          { name: "Events", href: "/insights/events" },
+        ],
+      },
+      {
+        title: "Our Ecosystem",
+        links: [
+          { name: "Explore KAISPE", href: "https://www.kaispe.com/" },
+          { name: "KAISPE Academy", href: "https://www.kaispe.academy/" },
+        ],
+      },
     ],
   },
   {
-    title: "Solutions",
-    links: [
-      { name: "AI Agents", href: "/solutions/ai-agents" },
-      { name: "Try an Agent", href: "/solutions/try-an-agent" },
-      { name: "MyDeliveryMate", href: "/solutions/ai-agents/mydeliverymate" },
-      { name: "MyAPAgent", href: "/solutions/ai-agents/myapagent" },
-      { name: "MyProcureBot", href: "/solutions/ai-agents/myprocurebot" },
-      { name: "Hayan", href: "/solutions/ai-agents/hayan" },
+    key: "solutions",
+    sections: [
+      {
+        title: "Solutions",
+        links: [
+          { name: "AI Agents", href: "/solutions/ai-agents" },
+          { name: "Try an Agent", href: "/solutions/try-an-agent" },
+          { name: "MyDeliveryMate", href: "/solutions/ai-agents/mydeliverymate" },
+          { name: "MyAPAgent", href: "/solutions/ai-agents/myapagent" },
+          { name: "MyProcureBot", href: "/solutions/ai-agents/myprocurebot" },
+          { name: "Hayan", href: "/solutions/ai-agents/hayan" },
+        ],
+      },
     ],
   },
 ];
@@ -53,7 +68,7 @@ export default function Footer() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="pt-16 pb-8 lg:pt-24 lg:pb-10 grid grid-cols-2 md:grid-cols-6 gap-y-12 gap-x-10 md:gap-x-12 lg:gap-x-20">
           <div className="col-span-2">
-            <Link href="/" className="inline-flex mb-6" aria-label="KAISPE.ai home">
+            <Link href="/" className="inline-flex mb-4" aria-label="KAISPE.ai home">
               <Image
                 src="/footer-logo.png"
                 alt="KAISPE.ai"
@@ -62,9 +77,13 @@ export default function Footer() {
                 className="h-8 w-auto lg:h-12"
               />
             </Link>
+            <p className="text-[#505050] leading-relaxed max-w-sm font-semibold text-base mb-2">
+              Innovate. Integrate. Elevate.
+            </p>
             <p className="text-[#505050] leading-relaxed max-w-sm">
               Agentic AI for the enterprise, built exclusively on Microsoft AI. From readiness to governed, production-grade agents.
             </p>
+
             <div className="mt-6 flex flex-wrap items-center gap-3 lg:gap-4">
               <Image
                 src="/microsoft-partner-icon.svg"
@@ -98,26 +117,30 @@ export default function Footer() {
           </div>
 
           {columns.map((col) => (
-            <div key={col.title}>
-              <h2 className="text-[15px] font-semibold mb-6 text-[#111111]">{col.title}</h2>
-              <ul className="flex flex-col gap-4">
-                {col.links.map((link) => {
-                  const isExternal = link.href.startsWith("http");
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={contactLinkClass}
-                        {...(isExternal
-                          ? { target: "_blank", rel: "noopener noreferrer" }
-                          : {})}
-                      >
-                        {link.name}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
+            <div key={col.key}>
+              {col.sections.map((section, sectionIndex) => (
+                <div key={section.title} className={sectionIndex > 0 ? "mt-10" : undefined}>
+                  <h2 className="text-[15px] font-semibold mb-6 text-[#111111]">{section.title}</h2>
+                  <ul className="flex flex-col gap-4">
+                    {section.links.map((link) => {
+                      const isExternal = link.href.startsWith("http");
+                      return (
+                        <li key={link.href}>
+                          <Link
+                            href={link.href}
+                            className={contactLinkClass}
+                            {...(isExternal
+                              ? { target: "_blank", rel: "noopener noreferrer" }
+                              : {})}
+                          >
+                            {link.name}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
             </div>
           ))}
 
